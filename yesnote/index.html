@@ -234,6 +234,70 @@ textarea.inp{resize:none;min-height:84px}
 #ytw .yl button{background:none;color:#fff;font-size:14px;min-height:28px;padding:0 6px}
 #yt{width:200px;height:113px;border-radius:10px;overflow:hidden;display:block}
 #ytw.min #yt{width:200px;height:0}
+/* ---- love story ---- */
+.ksel{display:grid;gap:10px}
+.ksel button{display:flex;gap:14px;align-items:center;text-align:left;background:#fff6f8;border:2px solid transparent;border-radius:16px;padding:16px;min-height:76px;color:var(--ink)}
+.ksel button.sel{border-color:var(--rose);background:#ffe8ee}
+.ksel .e{font-size:34px}.ksel b{display:block;font-size:17px}.ksel span{font-size:13px;color:var(--soft)}
+.songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.songs button{background:#fff6f8;border:2px solid transparent;border-radius:12px;padding:10px;text-align:left;min-height:56px;color:var(--ink)}
+.songs button.sel{border-color:var(--rose);background:#ffe8ee}
+.songs b{display:block;font-size:14px;line-height:1.25}.songs span{font-size:12px;color:var(--soft)}
+.sub2{font-weight:600;font-size:15px;margin:16px 0 4px}
+.owl{font-size:13px;color:var(--soft);margin:12px 0 4px}
+.hh{position:relative;width:170px;height:170px;margin:26px auto 18px;border-radius:50%;display:grid;place-items:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.hh::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff5c8a calc(var(--p,0)*1%),#ffffff1a 0);-webkit-mask:radial-gradient(circle,transparent 72px,#000 73px);mask:radial-gradient(circle,transparent 72px,#000 73px)}
+.hh span{font-size:96px;filter:drop-shadow(0 0 24px #ff2e7e) drop-shadow(0 0 60px #ff2e7e88);animation:beat 1.4s infinite}
+.cpl{width:min(320px,84vw);margin:0 auto 22px;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0008;border:3px solid #ffffff55}
+.cpl svg{display:block;width:100%;height:auto}
+#sX3{background:radial-gradient(90% 70% at 50% 40%,#e3204f,#a50d33 60%,#6d0620)}
+.ily{font:400 clamp(72px,22vw,110px)/1 var(--sc);margin:6px 0 10px;text-shadow:0 4px 30px #0005}
+.hi .ily{font:700 clamp(48px,14vw,68px)/1.2 var(--sc)}
+.ilys{font:italic 500 21px/1.4 var(--serif);color:#ffe3ea;margin:0 0 26px}
+.tree{width:min(320px,84vw);margin:0 auto 8px}
+.tree svg{display:block;width:100%;height:auto;overflow:visible}
+.tree .hp{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tree.grow .hp{transform:scale(var(--sc,1))}
+.tl{font:italic 500 19px/1.4 var(--serif);color:#ffd9e6;margin:6px 0 20px}
+#sX5{transition:opacity .6s,transform .6s,background 1.6s}
+#sX5.lit{background:radial-gradient(70% 55% at 50% 45%,#ffcf8a55,transparent 70%)}
+.cdl{position:relative;width:70px;height:230px;margin:10px auto 22px;cursor:pointer}
+.cdl .body{position:absolute;bottom:0;left:10px;width:50px;height:150px;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#f3dccb,#fff6ec 45%,#e9cbb6)}
+.cdl .body::before{content:"";position:absolute;top:-4px;left:0;right:0;height:12px;border-radius:50%;background:#fbe9db}
+.cdl .wick{position:absolute;bottom:150px;left:34px;width:2px;height:14px;background:#3a2a20}
+.cdl .flame{position:absolute;bottom:160px;left:22px;width:26px;height:46px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0 18%,#ffd36b 35%,#ff8a2b 70%,transparent 72%);filter:drop-shadow(0 0 18px #ffb347) drop-shadow(0 0 40px #ff8a2b);animation:flick .12s infinite alternate;transform-origin:50% 90%;transition:opacity .4s,transform .4s}
+@keyframes flick{to{transform:scale(1.04,.96) rotate(1.5deg)}}
+.cdl.out .flame{opacity:0;transform:scale(.2) translateY(10px)}
+.smoke{position:absolute;bottom:170px;left:28px;width:14px;height:14px;border-radius:50%;background:#ffffff55;filter:blur(4px);opacity:0}
+.cdl.out .smoke{animation:smk 2s ease-out forwards}
+.cdl.out .smoke:nth-child(5){animation-delay:.2s;left:22px}.cdl.out .smoke:nth-child(6){animation-delay:.45s;left:34px}
+@keyframes smk{0%{opacity:.8;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-120px) scale(4)}}
+.cdh{font:italic 500 19px/1.4 var(--serif);color:#f6d4df;margin:0 0 18px}
+.wish{font:400 32px/1.25 var(--sc);color:#ffe2b0;opacity:0;transition:opacity 1.2s;margin:0 0 20px;min-height:40px}
+.hi .wish{font:700 24px/1.4 var(--sc)}
+.wish.on{opacity:1}
+.ow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 24px}
+.ow button{position:relative;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(160deg,#fbe9dc,#efc9b5);color:#6b1a35;font:600 14px/1.3 var(--body);padding:30px 10px 10px;box-shadow:0 10px 24px #0006;overflow:hidden}
+.ow button::before{content:"";position:absolute;left:0;right:0;top:0;height:55%;background:linear-gradient(170deg,#f7dccb,#e5b9a2);clip-path:polygon(0 0,100% 0,50% 100%)}
+.ow button::after{content:"❤️";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:20px}
+.ow button.op::after{content:"💌"}
+.ow button span{position:relative;display:block;margin-top:30px}
+.modal{position:absolute;inset:0;z-index:7;background:#1a030bcc;display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);animation:pop .3s}
+.modal .letter{max-width:380px;width:100%}
+.pls{display:flex;flex-direction:column;gap:10px;margin:20px 0 22px;text-align:left}
+.pls label{display:flex;align-items:center;gap:12px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:12px 14px;min-height:54px;cursor:pointer;font-size:16px;color:#ffe9f5;backdrop-filter:blur(6px)}
+.pls input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #ffb3cc;display:grid;place-items:center;margin:0}
+.pls input:checked{background:#ff2e7e;border-color:#ff2e7e}
+.pls input:checked::after{content:"✓";color:#fff;font-weight:700;font-size:15px}
+.pls.sealed label{opacity:.65}.pls.sealed label:has(input:checked){opacity:1;border-color:#ff9bb5}
+.sld{font:400 30px var(--sc);color:#ffc1e0;margin:0 0 12px}
+.hi .sld{font:700 24px var(--sc)}
+.wa2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;text-decoration:none;margin:0 0 14px}
+.fin .dn{margin-top:6px}
+.fin .us{font:400 40px/1.1 var(--sc);color:#c2185b;margin:6px 0 2px}
+.hi .fin .us{font:700 30px/1.3 var(--sc)}
+.fin .inf{font:italic 500 18px var(--serif);color:#9b1c46}
+.bigh{font-size:90px;animation:beat 1.3s infinite;filter:drop-shadow(0 0 24px #ff2e7e)}
 </style>
 <div id="show" class="hide">
   <canvas id="sky"></canvas>
@@ -311,6 +375,64 @@ textarea.inp{resize:none;min-height:84px}
     </div>
   </div></section>
 
+  <section class="scr off" id="sX1"><div class="col">
+    <h2 class="script h2" data-t="sx1"></h2>
+    <div class="hh" id="hh" role="button" tabindex="0" aria-label="Hold"><span>❤️</span></div>
+    <p class="hint" data-t="holdOpen"></p>
+  </div></section>
+  <section class="scr off" id="sX2"><div class="col">
+    <h2 class="script" data-t="fromMe"></h2>
+    <p class="sub" data-t="howMuch"></p>
+    <div class="cpl"><svg viewBox="0 0 320 210" role="img" aria-label="Two people under the moon"><defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0a2a"/><stop offset=".6" stop-color="#8e1a4a"/><stop offset="1" stop-color="#ff8fb3"/></linearGradient><radialGradient id="mng" cx=".4" cy=".4"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#f5d08a"/></radialGradient></defs><rect width="320" height="210" fill="url(#skg)"/><circle cx="160" cy="92" r="52" fill="url(#mng)" opacity=".95"/><circle cx="160" cy="92" r="70" fill="#f5d08a" opacity=".12"/><g fill="#fff6" ><circle cx="40" cy="30" r="1.4"/><circle cx="90" cy="18" r="1"/><circle cx="270" cy="34" r="1.5"/><circle cx="240" cy="70" r="1"/><circle cx="60" cy="80" r="1"/></g><path d="M0 170 Q80 140 160 150 T320 160 V210 H0Z" fill="#2a0614"/><g fill="#2a0614"><circle cx="146" cy="112" r="10"/><path d="M134 150 Q132 126 146 123 Q158 124 160 140 L162 152Z"/><circle cx="173" cy="114" r="9.2"/><circle cx="179" cy="106" r="5"/><path d="M161 152 Q160 128 173 125 Q185 127 187 150Z"/><path d="M157 136 Q162 132 166 136" stroke="#2a0614" stroke-width="4" fill="none"/></g><path d="M160 60 c-4-8-16-6-14 3 c1 6 14 13 14 13 s13-7 14-13 c2-9-10-11-14-3z" fill="#ff5c8a"><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.4s" repeatCount="indefinite"/></path></svg></div>
+    <button class="gbtn" data-go="X3" data-t="openH"></button>
+  </div></section>
+  <section class="scr off" id="sX3"><div class="col">
+    <p class="sub" style="margin:0;color:#ffe3ea" data-t="forYouOne"></p>
+    <div class="ily" data-t="ily"></div>
+    <p class="ilys" id="ilys"></p>
+    <button class="gbtn" data-go="X4" data-t="nextH" style="background:#fff;color:#c2123f"></button>
+  </div></section>
+  <section class="scr off" id="sX4"><div class="col">
+    <h2 class="script h2" data-t="treeT"></h2>
+    <div class="tree" id="tree"></div>
+    <p class="tl" id="tl"></p>
+    <button class="gbtn hide" id="rX4" data-go="X5" data-t="nextH"></button>
+  </div></section>
+  <section class="scr off" id="sX5"><div class="col">
+    <h2 class="script h2" data-t="candleT"></h2>
+    <div class="cdl" id="cdl" role="button" tabindex="0" aria-label="Blow"><div class="body"></div><div class="wick"></div><div class="flame"></div><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i></div>
+    <p class="cdh" id="cdh" data-t="candleH"></p>
+    <p class="wish" id="wish" data-t="candleDone"></p>
+    <button class="gbtn hide" id="rX5" data-go="X6" data-t="nextH"></button>
+  </div></section>
+  <section class="scr off" id="sX6"><div class="col">
+    <h2 class="script h2" id="owT"></h2>
+    <p class="hint" data-t="notesH"></p>
+    <div class="ow" id="ow"></div>
+    <button class="gbtn hide" id="rX6" data-t="nextH"></button>
+  </div>
+  <div class="modal hide" id="owm"><div class="letter typed"><div class="to" id="owmt"></div><div class="tx" id="owmx"></div><div style="text-align:right;margin-top:14px"><button class="gbtn" id="owmc" data-t="close" style="min-height:44px;padding:0 22px"></button></div></div></div>
+  </section>
+  <section class="scr off" id="sX8"><div class="col">
+    <h2 class="script h2" data-t="plansT"></h2>
+    <div class="pls" id="pls"></div>
+    <div id="plsd" class="hide"><p class="sld" data-t="sealed"></p><a class="wa2" id="wa2" href="#" target="_blank" rel="noopener"></a><br></div>
+    <button class="gbtn" id="seal" data-t="seal"></button>
+    <button class="gbtn hide" id="rX8" data-go="X9" data-t="nextH"></button>
+  </div></section>
+  <section class="scr off" id="sX9"><div class="col">
+    <h2 class="script" id="loveT"></h2>
+    <div class="yc fin">
+      <div id="finD"><div class="dn" id="fdn" style="background:linear-gradient(180deg,#c2185b,#ff5c8a);-webkit-background-clip:text;background-clip:text">0</div><div class="inf" data-t="daysUs"></div></div>
+      <div id="finH" class="bigh hide">💞</div>
+      <div class="us" id="fus"></div>
+      <div class="inf" data-t="foreverUs"></div>
+      <div class="day" id="fday"></div>
+      <button class="hug" id="hug2"><i id="hugf2"></i><span id="hugt2" data-t="hug"></span></button>
+      <div class="lnks" style="margin-top:10px"><button id="mk2" data-t="makeOwn"></button><br><button id="back2"></button></div>
+    </div>
+  </div></section>
+
   <div id="ytw" class="hide"><div class="yl"><span data-t="ourSong"></span><button id="ytmin" aria-label="Minimise">▾</button></div><div id="yt"></div></div>
   <canvas id="fx"></canvas>
 </div>
@@ -336,7 +458,16 @@ en:{ mTitle:"Send a Proposal Link", mSub:"The love letter they can't say no to",
   since:"Since {d}…", daysL:"days of loving you", hours:"hours", beats:"heartbeats for you",
   hey:"Hey {t}", wanting:"There's something I've been wanting to ask you…", ready:"I'm ready ✨", reasonsT:"A few reasons I adore you…", tap:"🎁 Tap to reveal #{n}", more:"There's more… 💓", hb:"My heartbeat when I think of you", otc:"Off the charts 💗", askme:"Okay, ask me 😍", yes:"Yes 💖", no:"No 🙈", say:"SAY YES 💖",
   TZ:["try the other one 👉","pick yes already!","are you sure? 🥺","nope, not an option","my heart can't take this 💔","the Yes button is right there…","okay, No has left the chat 👋"],
-  saidYes:"You said YES! 💍", forever:"Our forever began on {d}", hug:"🤗 Hold to send a hug", hugged:"Hug delivered 🤗💞", makeOwn:"Make your own 💗", sendBack:"…or send {f} one back ↩", ourSong:"🎶 Our song", musOn:"🎵 Music on", musOff:"🔇 Music off", exit:"✕ Exit preview", loc:"en-IN" },
+  saidYes:"You said YES! 💍", forever:"Our forever began on {d}", hug:"🤗 Hold to send a hug", hugged:"Hug delivered 🤗💞", makeOwn:"Make your own 💗", sendBack:"…or send {f} one back ↩", ourSong:"🎶 Our song", musOn:"🎵 Music on", musOff:"🔇 Music off", kLb:"What do you want to send?", K:[["💍","Proposal","Ask the big question. The No button runs away."],["📖","Our Love Story","Your story: a heart that blooms into a tree, a candle wish, love notes and promises."]],
+  lk:"Choose a format", lil:"Your 'I love you' line", lon:"Open-when notes", lpl:"Things to do together", ilHint:"Shown under a big, glowing 'I Love You'.", onHint:"Four little envelopes they can open anytime. Edit the words or keep ours.", plHint:"They tick the ones they want, then can send you their answer on WhatsApp.", songsLb:"❤️ Popular romantic songs", songsHint:"The official video plays in a small player.", origLb:"🎼 Original background music",
+  IL:"to the best thing that ever happened to me", OT:["Open when you miss me","Open when you can't sleep","Open when you're sad","Open when you need a smile"],
+  ON:["Close your eyes. I'm right there, holding your hand. Always.","Count the stars with me tonight. We're looking at the same moon.","You're stronger than you know, and you never have to be strong alone.","Remember our silliest day? Go on, smile. I can feel it from here 😄"],
+  PL:["A midnight long drive 🚗","Watch the sunrise together 🌅","Cook dinner together 🍝","Dance in the rain 🌧️","A trip, just the two of us ✈️"],
+  sx1:"Someone made this, just for you", holdOpen:"Tap & hold the heart 💗", fromMe:"From me to you", howMuch:"This is how much I love you…", openH:"Open ❤️", forYouOne:"This one is for you…", ily:"I Love You", nextH:"Next ❤️",
+  treeT:"Our love, growing every day", treeNo:"Every day with you, a new heart blooms", treeDays:"{n} days, and still blooming", candleT:"Make a wish 🕯️", candleH:"Close your eyes, make a wish, then tap the flame to blow it out", candleDone:"I wished for a forever with you ✨",
+  notesT:"{f} wrote these for you", notesA:"These are for you", notesH:"Tap an envelope to open it", close:"Close",
+  plansT:"Tick the ones you'll do with me 💕", seal:"Seal it 💌", sealed:"Promise sealed 💞", sendAns:"Send my answer to {f} 💬", ansMsg:"Yes to all of these with you 💞", loveT:"I love you, {t}", daysUs:"days of us", foreverUs:"Forever ∞",
+  exit:"✕ Exit preview", loc:"en-IN" },
 hi:{ mTitle:"प्रपोज़ल लिंक भेजो", mSub:"एक प्रेम-पत्र, जिसे कोई ना नहीं कह सकता", mDemo:"▶ पहले एक झलक देखो", mBack:"‹ पीछे", mNext:"आगे ›", mCreate:"मेरा लिंक बनाओ 💌", mPrev:"👀 प्रीव्यू देखो", mReady:"तुम्हारा प्रपोज़ल लिंक तैयार है", mFor:"{t} के लिए, {f} की ओर से 💌", mCopy:"कॉपी", mCopied:"कॉपी हो गया ✓", mWa:"WhatsApp पर भेजो", mEdit:"✏️ बदलाव करो", mNote:"प्रीव्यू सिर्फ़ तुम देख रहे हो। लिंक खोलने पर उन्हें पूरा सरप्राइज़ मिलेगा।", mHow:"कैसे काम करता है", mFill:"आगे बढ़ने के लिए यह भरो 💗", mStep:"स्टेप {a} / {b}",
   how:["अपने नाम, एक प्रेम-पत्र, अपना सवाल और प्यार की वजहें लिखो।","एक संगीत चुनो, या YouTube से अपना गाना जोड़ो।","प्रीव्यू देखो और WhatsApp पर लिंक भेजो।","चाँदनी रात में एक बंद लिफ़ाफ़ा खुलेगा… और 'ना' वाला बटन भाग जाएगा।"],
   L:["तुम्हारा नाम?","उनका नाम?","एक छोटा सा प्रेम-पत्र","तुम्हारा सवाल","तुम उन्हें क्यों चाहते हो","तुम्हारा गाना और खास दिन","एक स्टिकर चुनो"],
@@ -351,7 +482,16 @@ hi:{ mTitle:"प्रपोज़ल लिंक भेजो", mSub:"एक �
   since:"{d} से…", daysL:"दिन तुम्हारे प्यार में", hours:"घंटे", beats:"धड़कनें तुम्हारे लिए",
   hey:"{t}, सुनो ना…", wanting:"बहुत दिनों से दिल में एक बात है…", ready:"बताओ ना ✨", reasonsT:"कुछ वजहें, जो तुम्हें खास बनाती हैं…", tap:"🎁 #{n} खोलने के लिए टैप करो", more:"अभी और भी है… 💓", hb:"तुम्हें सोचते ही मेरी धड़कन", otc:"हद से ज़्यादा 💗", askme:"अब पूछ ही लो 😍", yes:"हाँ 💖", no:"ना 🙈", say:"हाँ बोल दो 💖",
   TZ:["दूसरा वाला दबाओ 👉","हाँ ही बोल दो ना!","पक्का? 🥺","ना का ऑप्शन है ही नहीं","मेरा दिल टूट जाएगा 💔","हाँ वाला बटन यहीं है…","ना तो भाग गया 👋"],
-  saidYes:"तुमने हाँ कह दी! 💍", forever:"हमारा हमेशा शुरू हुआ {d} को", hug:"🤗 दबाकर रखो, एक झप्पी भेजो", hugged:"झप्पी पहुँच गई 🤗💞", makeOwn:"अपना बनाओ 💗", sendBack:"…या {f} को जवाब भेजो ↩", ourSong:"🎶 हमारा गाना", musOn:"🎵 संगीत चालू", musOff:"🔇 संगीत बंद", exit:"✕ प्रीव्यू बंद", loc:"hi-IN" },
+  saidYes:"तुमने हाँ कह दी! 💍", forever:"हमारा हमेशा शुरू हुआ {d} को", hug:"🤗 दबाकर रखो, एक झप्पी भेजो", hugged:"झप्पी पहुँच गई 🤗💞", makeOwn:"अपना बनाओ 💗", sendBack:"…या {f} को जवाब भेजो ↩", ourSong:"🎶 हमारा गाना", musOn:"🎵 संगीत चालू", musOff:"🔇 संगीत बंद", kLb:"क्या भेजना है?", K:[["💍","प्रपोज़ल","बड़ा सवाल पूछो। 'ना' वाला बटन भाग जाएगा।"],["📖","हमारी प्रेम कहानी","दिल से खिलता पेड़, मन्नत की मोमबत्ती, प्रेम-पत्र और वादे।"]],
+  lk:"फ़ॉर्मेट चुनो", lil:"तुम्हारी 'तुमसे प्यार है' लाइन", lon:"'जब…' वाले प्रेम-पत्र", lpl:"साथ में करने वाली चीज़ें", ilHint:"बड़े से चमकते 'तुमसे प्यार है' के नीचे दिखेगी।", onHint:"चार छोटे लिफ़ाफ़े, जिन्हें वो कभी भी खोल सकते हैं। शब्द बदलो या हमारे रखो।", plHint:"वो जो चाहें उन पर टिक करेंगे, फिर WhatsApp पर जवाब भेज सकेंगे।", songsLb:"❤️ मशहूर रोमांटिक गाने", songsHint:"आधिकारिक वीडियो एक छोटे प्लेयर में बजेगा।", origLb:"🎼 ओरिजिनल बैकग्राउंड संगीत",
+  IL:"मेरी ज़िंदगी की सबसे खूबसूरत चीज़ को", OT:["जब मेरी याद आए","जब नींद ना आए","जब उदास हो","जब मुस्कान चाहिए"],
+  ON:["आँखें बंद करो… मैं यहीं हूँ, तुम्हारा हाथ थामे। हमेशा।","आज रात मेरे साथ तारे गिनो। हम एक ही चाँद देख रहे हैं।","तुम अपनी सोच से कहीं ज़्यादा मज़बूत हो, और अकेले कभी नहीं।","हमारा सबसे पागलपन वाला दिन याद है? बस, अब मुस्कुरा दो 😄"],
+  PL:["आधी रात को लंबी ड्राइव 🚗","साथ में सूरज उगते देखना 🌅","साथ मिलकर खाना बनाना 🍝","बारिश में नाचना 🌧️","एक ट्रिप, सिर्फ़ हम दोनों ✈️"],
+  sx1:"किसी ने यह सिर्फ़ तुम्हारे लिए बनाया है", holdOpen:"दिल को दबाकर रखो 💗", fromMe:"मेरी तरफ़ से, तुम्हारे लिए", howMuch:"यह है मेरा प्यार, सिर्फ़ तुम्हारे लिए…", openH:"खोलो ❤️", forYouOne:"यह सिर्फ़ तुम्हारे लिए…", ily:"तुमसे प्यार है", nextH:"आगे ❤️",
+  treeT:"हमारा प्यार, हर दिन बढ़ता हुआ", treeNo:"तुम्हारे साथ हर दिन एक नया दिल खिलता है", treeDays:"{n} दिन, और अब भी खिल रहा है", candleT:"एक मन्नत माँगो 🕯️", candleH:"आँखें बंद करो, मन्नत माँगो, फिर लौ पर टैप करके फूँक दो", candleDone:"मैंने तुम्हारे साथ हमेशा की मन्नत माँगी ✨",
+  notesT:"{f} ने यह तुम्हारे लिए लिखा", notesA:"यह तुम्हारे लिए है", notesH:"किसी लिफ़ाफ़े पर टैप करो", close:"बंद करो",
+  plansT:"जो हम साथ करेंगे, उन पर टिक करो 💕", seal:"पक्का करो 💌", sealed:"वादा पक्का 💞", sendAns:"{f} को मेरा जवाब भेजो 💬", ansMsg:"तुम्हारे साथ यह सब करना है 💞", loveT:"{t}, तुमसे प्यार है", daysUs:"दिन, हम दोनों के", foreverUs:"हमेशा के लिए ∞",
+  exit:"✕ प्रीव्यू बंद", loc:"hi-IN" },
 hn:{ mTitle:"Proposal Link bhejo", mSub:"Ek love letter jisko koi na nahi bol sakta", mDemo:"▶ Pehle ek demo dekho", mBack:"‹ Peeche", mNext:"Aage ›", mCreate:"Mera link banao 💌", mPrev:"👀 Preview dekho", mReady:"Tumhara proposal link ready hai", mFor:"{t} ke liye, {f} ki taraf se 💌", mCopy:"Copy", mCopied:"Copy ho gaya ✓", mWa:"WhatsApp pe bhejo", mEdit:"✏️ Edit karo", mNote:"Preview sirf tum dekh rahe ho. Link kholne pe unhe poora surprise milega.", mHow:"Kaise kaam karta hai", mFill:"Aage badhne ke liye ye bharo 💗", mStep:"Step {a} / {b}",
   how:["Apne naam, ek love letter, apna sawaal aur pyaar ki wajah likho.","Music chuno, ya YouTube se apna gaana add karo.","Preview dekho, phir WhatsApp pe link bhejo.","Chaandni raat mein ek band lifafa khulega… aur 'Na' wala button bhaag jayega."],
   L:["Tumhara naam?","Unka naam?","Ek chhota sa love letter","Tumhara sawaal","Tum unhe kyun chahte ho","Tumhara gaana aur special din","Ek sticker chuno"],
@@ -366,7 +506,16 @@ hn:{ mTitle:"Proposal Link bhejo", mSub:"Ek love letter jisko koi na nahi bol sa
   since:"{d} se…", daysL:"din tumse pyaar karte hue", hours:"ghante", beats:"dhadkanein tumhare liye",
   hey:"{t}, suno na…", wanting:"Bahut dino se dil mein ek baat hai…", ready:"Batao na ✨", reasonsT:"Kuch wajah, kyun tum itne special ho…", tap:"🎁 #{n} kholne ke liye tap karo", more:"Abhi aur bhi hai… 💓", hb:"Tumhe sochte hi meri dhadkan", otc:"Off the charts 💗", askme:"Ab pooch hi lo 😍", yes:"Haan 💖", no:"Na 🙈", say:"HAAN BOLO 💖",
   TZ:["Doosra wala dabao 👉","Haan hi bol do na!","Pakka? 🥺","Na ka option hi nahi hai","Dil toot jayega 💔","Haan ka button yahin hai…","Na toh bhaag gaya 👋"],
-  saidYes:"Tumne HAAN bol diya! 💍", forever:"Hamara forever shuru hua {d} ko", hug:"🤗 Daba ke rakho, jhappi bhejo", hugged:"Jhappi pahunch gayi 🤗💞", makeOwn:"Apna banao 💗", sendBack:"…ya {f} ko reply bhejo ↩", ourSong:"🎶 Hamara gaana", musOn:"🎵 Music on", musOff:"🔇 Music off", exit:"✕ Preview band", loc:"en-IN" }
+  saidYes:"Tumne HAAN bol diya! 💍", forever:"Hamara forever shuru hua {d} ko", hug:"🤗 Daba ke rakho, jhappi bhejo", hugged:"Jhappi pahunch gayi 🤗💞", makeOwn:"Apna banao 💗", sendBack:"…ya {f} ko reply bhejo ↩", ourSong:"🎶 Hamara gaana", musOn:"🎵 Music on", musOff:"🔇 Music off", kLb:"Kya bhejna hai?", K:[["💍","Proposal","Bada sawaal poocho. 'Na' wala button bhaag jayega."],["📖","Hamari Love Story","Dil se khilta ped, wish wali candle, love notes aur promises."]],
+  lk:"Format chuno", lil:"Tumhari 'I love you' line", lon:"'Jab…' wale love notes", lpl:"Saath mein karne wali cheezein", ilHint:"Bade se chamakte 'I Love You' ke neeche dikhegi.", onHint:"Chaar chhote lifafe, jo woh kabhi bhi khol sakte hain. Words badlo ya hamare rakho.", plHint:"Woh jo chahein unpe tick karenge, phir WhatsApp pe jawab bhej sakenge.", songsLb:"❤️ Popular romantic songs", songsHint:"Official video ek chhote player mein bajega.", origLb:"🎼 Original background music",
+  IL:"meri life ki sabse khoobsurat cheez ko", OT:["Jab meri yaad aaye","Jab neend na aaye","Jab udaas ho","Jab smile chahiye"],
+  ON:["Aankhein band karo… main yahin hoon, tumhara haath thaame. Hamesha.","Aaj raat mere saath taare gino. Hum ek hi chaand dekh rahe hain.","Tum apni soch se kahin zyada strong ho, aur akele kabhi nahi.","Hamara sabse paagal din yaad hai? Bas, ab smile kar do 😄"],
+  PL:["Midnight long drive 🚗","Saath mein sunrise dekhna 🌅","Saath mein dinner banana 🍝","Baarish mein dance 🌧️","Ek trip, sirf hum dono ✈️"],
+  sx1:"Kisi ne ye sirf tumhare liye banaya hai", holdOpen:"Dil ko daba ke rakho 💗", fromMe:"Meri taraf se, tumhare liye", howMuch:"Dekho, kitna pyaar hai tumse…", openH:"Kholo ❤️", forYouOne:"Ye sirf tumhare liye…", ily:"I Love You", nextH:"Aage ❤️",
+  treeT:"Hamara pyaar, har din badhta hua", treeNo:"Tumhare saath har din ek naya dil khilta hai", treeDays:"{n} din, aur abhi bhi khil raha hai", candleT:"Ek wish maango 🕯️", candleH:"Aankhein band karo, wish maango, phir flame pe tap karke phoonk do", candleDone:"Maine tumhare saath forever ki wish maangi ✨",
+  notesT:"{f} ne ye tumhare liye likha", notesA:"Ye tumhare liye hai", notesH:"Kisi lifafe pe tap karo", close:"Band karo",
+  plansT:"Jo hum saath karenge, unpe tick karo 💕", seal:"Pakka karo 💌", sealed:"Promise pakka 💞", sendAns:"{f} ko mera jawab bhejo 💬", ansMsg:"Tumhare saath ye sab karna hai 💞", loveT:"I love you, {t}", daysUs:"din, hum dono ke", foreverUs:"Forever ∞",
+  exit:"✕ Preview band", loc:"en-IN" }
 };
 let G = "en";
 const t = (k, v={}) => String(T[G][k] ?? T.en[k] ?? k).replace(/\{(\w)\}/g, (_, x) => v[x] ?? "");
@@ -379,11 +528,12 @@ function applyLang(){
 }
 
 const STK = ["🐱","🧸","🥺","🐼","🌹","💍","💑","🕊️","🌙","💐","🦋","💌"];
-const LIM = {f:30,t:30,q:90,r:80,l:700};
+const LIM = {f:30,t:30,q:90,r:80,l:700,il:120,on:300,pl:80};
+const SONGS = [["Tum Hi Ho","Aashiqui 2","81qmmlsIE3k"],["Kesariya","Brahmāstra","BddP6PYo2gs"],["Raataan Lambiyan","Shershaah","gvyUuxdRdR4"],["Tera Ban Jaunga","Kabir Singh","mQiiw7uRngk"],["Pehli Nazar Mein","Race","BadBAMnPX0I"],["Tujh Mein Rab Dikhta Hai","Rab Ne Bana Di Jodi","qoq8B8ThgEM"],["Apna Bana Le","Bhediya","ElZfdU54Cp8"],["Tum Se Hi","Jab We Met","mt9xg0mmt28"],["Satranga","Animal","HrnrqYxYrbk"],["Hawayein","Jab Harry Met Sejal","cs1e0fRyI18"],["Perfect","Ed Sheeran","2Vv-BfVoq4g"],["All of Me","John Legend","450p7goxZqg"],["Thinking Out Loud","Ed Sheeran","lp-EO5I60KA"],["Until I Found You","Stephen Sanchez","GxldQ9eX2wo"]];
 const NM = g => g==="hi" ? ["अंकित","हिमानी"] : ["Ankit","Himaani"];
-const blank = g => ({g, f:NM(g)[0], t:NM(g)[1], l:"", q:T[g].dq, r:["","",""], s:0, m:0, y:"", d:"", i:""});
+const blank = g => ({g, k:"p", f:NM(g)[0], t:NM(g)[1], l:"", q:T[g].dq, r:["","",""], s:0, m:0, y:"", d:"", i:"", il:T[g].IL, on:T[g].ON.slice(), pl:T[g].PL.slice()});
 let d = blank("en");
-try { const sv = JSON.parse(localStorage.getItem("yesnote-v3")||"null"); if (sv && sv.r && T[sv.g]) d = Object.assign(d, sv); } catch(e) {}
+try { const sv = JSON.parse(localStorage.getItem("yesnote-v3")||"null"); if (sv && sv.r && T[sv.g]) d = Object.assign(blank(sv.g), sv); } catch(e) {}
 G = d.g;
 const save = () => { try { localStorage.setItem("yesnote-v3", JSON.stringify(d)); } catch(e) {} };
 let step = 0, preview = false, cur = null;
@@ -410,44 +560,59 @@ async function dec(h){
   return { g, f:s(o.f,LIM.f), t:s(o.t,LIM.t), l:s(o.l,LIM.l), q:s(o.q,LIM.q)||T[g].dq,
     r:(Array.isArray(o.r)?o.r:[]).slice(0,5).map(x=>s(x,LIM.r)).filter(Boolean),
     s:Math.max(0,Math.min(STK.length-1,o.s|0)), m:Math.max(0,Math.min(4,o.m|0)), y:ytId(o.y),
-    d:/^\d{4}-\d{2}-\d{2}$/.test(o.d||"") ? o.d : "", i:igId(o.i) };
+    d:/^\d{4}-\d{2}-\d{2}$/.test(o.d||"") ? o.d : "", i:igId(o.i),
+    k: o.k==="s" ? "s" : "p", il: s(o.il,LIM.il) || T[g].IL,
+    on: T[g].ON.map((x,j)=> s(Array.isArray(o.on)?o.on[j]:"",LIM.on) || x),
+    pl: (Array.isArray(o.pl) && o.pl.length ? o.pl.map((x,j)=> x===0 ? (T[g].PL[j]||"") : s(x,LIM.pl)) : T[g].PL.slice()).filter(Boolean).slice(0,6) };
 }
 
 /* ---------------- maker ---------------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const N = 7;
-function valid(i){
-  if (i===0) return d.f.trim().length>0;
-  if (i===1) return d.t.trim().length>0;
-  if (i===3) return d.q.trim().length>0;
-  if (i===4) return d.r.filter(x=>x.trim()).length>=1;
-  if (i===5) return (d.m!==3 || !!ytId(d.y)) && (!d.i.trim() || !!igId(d.i));
+const STEPS = { p:["k","f","t","l","q","r","m","s"], s:["k","f","t","il","l","on","pl","m"] };
+const steps = () => STEPS[d.k] || STEPS.p;
+const sid = () => steps()[step];
+const lab = id => ({k:t("lk"), f:T[G].L[0], t:T[G].L[1], l:T[G].L[2], q:T[G].L[3], r:T[G].L[4], m:T[G].L[5], s:T[G].L[6], il:t("lil"), on:t("lon"), pl:t("lpl")})[id];
+const isSong = y => SONGS.some(x=>x[2]===ytId(y));
+function valid(id){
+  if (id==="f") return d.f.trim().length>0;
+  if (id==="t") return d.t.trim().length>0;
+  if (id==="q") return d.q.trim().length>0;
+  if (id==="r") return d.r.filter(x=>x.trim()).length>=1;
+  if (id==="pl") return d.pl.filter(x=>x.trim()).length>=1;
+  if (id==="m") return (d.m!==3 || !!ytId(d.y)) && (!d.i.trim() || !!igId(d.i));
   return true;
 }
 const todayStr = () => { const n=new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); };
 function renderStep(){
-  const L = T[G].L;
-  $("#dots").innerHTML = L.map((_,i)=>`<span class="${i===step?'on':i<step?'done':''}">${i<step?'✓':i+1}</span>`).join("");
-  $("#stepl").textContent = t("mStep",{a:step+1,b:N}) + " · " + L[step];
+  const S = steps(), N = S.length; if (step>=N) step = N-1; const id = S[step];
+  $("#dots").innerHTML = S.map((_,i)=>`<span class="${i===step?'on':i<step?'done':''}">${i<step?'✓':i+1}</span>`).join("");
+  $("#stepl").textContent = t("mStep",{a:step+1,b:N}) + " · " + lab(id);
   $("#barf").style.width = ((step+1)/N*100)+"%";
   $("#back").style.visibility = step ? "visible" : "hidden";
   $("#next").textContent = step===N-1 ? t("mCreate") : t("mNext");
   $("#err").textContent = "";
-  const c = $("#card");
-  if (step===0) c.innerHTML = `<label for="i0">${esc(L[0])}</label><input class="inp" id="i0" maxlength="${LIM.f}" placeholder="${esc(t("phF"))}" value="${esc(d.f)}" autocomplete="given-name">`;
-  if (step===1) c.innerHTML = `<label for="i1">${esc(L[1])}</label><input class="inp" id="i1" maxlength="${LIM.t}" placeholder="${esc(t("phT"))}" value="${esc(d.t)}">`;
-  if (step===2) c.innerHTML = `<label for="iL">${esc(L[2])} <span class="opt">${esc(t("optional"))}</span></label><small>${esc(t("letterHint"))}</small><textarea class="inp" id="iL" maxlength="${LIM.l}" style="min-height:150px" placeholder="${esc(t("letterPh"))}">${esc(d.l)}</textarea><div class="cnt" id="lc">${d.l.length}/${LIM.l}</div><div class="sugs">${T[G].LT.map((s,i)=>`<button data-l="${i}">${esc(t("inspire"))} ${i+1}</button>`).join("")}</div>`;
-  if (step===3) c.innerHTML = `<label for="i2">${esc(L[3])}</label><textarea class="inp" id="i2" maxlength="${LIM.q}">${esc(d.q)}</textarea><div class="sugs">${T[G].Q.map(s=>`<button data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
-  if (step===4) c.innerHTML = `<label>${esc(L[4])}</label><small>${esc(t("reasonsHint"))}</small>${[0,1,2].map(i=>`<input class="inp" data-r="${i}" maxlength="${LIM.r}" placeholder="${esc(t("reasonPh"))}${i+1}" value="${esc(d.r[i]||"")}">`).join("")}<div class="sugs">${T[G].R.map(s=>`<button data-sr="${esc(s)}">+ ${esc(s)}</button>`).join("")}</div>`;
-  if (step===5) c.innerHTML = `<div class="lb">${esc(t("musicLb"))}</div><small>${esc(t("musicHint"))}</small><div class="mus">${T[G].M.map((m,i)=>`<button data-m="${i}" class="${i===d.m?'sel':''}"><span class="e">${m[0]}</span><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div>${i<3?`<span class="lis" data-ls="${i}">${esc(playingDemo===i?t("stop"):t("listen"))}</span>`:""}</button>`).join("")}</div>
-    <div id="ytbox" class="${d.m===3?'':'hide'}" style="margin-top:14px"><label for="iy">${esc(t("ytLb"))}</label><input class="inp" id="iy" inputmode="url" placeholder="${esc(t("ytPh"))}" value="${esc(d.y)}"><small style="margin:8px 0 0">${esc(t("ytHint"))}</small></div>
+  const c = $("#card"), L = lab(id);
+  if (id==="k") c.innerHTML = `<div class="lb">${esc(t("kLb"))}</div><div class="ksel">${["p","s"].map((k,i)=>`<button data-k="${k}" class="${d.k===k?'sel':''}"><span class="e">${T[G].K[i][0]}</span><div><b>${esc(T[G].K[i][1])}</b><span>${esc(T[G].K[i][2])}</span></div></button>`).join("")}</div>`;
+  if (id==="f") c.innerHTML = `<label for="i0">${esc(L)}</label><input class="inp" id="i0" maxlength="${LIM.f}" placeholder="${esc(t("phF"))}" value="${esc(d.f)}" autocomplete="given-name">`;
+  if (id==="t") c.innerHTML = `<label for="i1">${esc(L)}</label><input class="inp" id="i1" maxlength="${LIM.t}" placeholder="${esc(t("phT"))}" value="${esc(d.t)}">`;
+  if (id==="l") c.innerHTML = `<label for="iL">${esc(L)} <span class="opt">${esc(t("optional"))}</span></label><small>${esc(t("letterHint"))}</small><textarea class="inp" id="iL" maxlength="${LIM.l}" style="min-height:150px" placeholder="${esc(t("letterPh"))}">${esc(d.l)}</textarea><div class="cnt" id="lc">${d.l.length}/${LIM.l}</div><div class="sugs">${T[G].LT.map((s,i)=>`<button data-l="${i}">${esc(t("inspire"))} ${i+1}</button>`).join("")}</div>`;
+  if (id==="q") c.innerHTML = `<label for="i2">${esc(L)}</label><textarea class="inp" id="i2" maxlength="${LIM.q}">${esc(d.q)}</textarea><div class="sugs">${T[G].Q.map(s=>`<button data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+  if (id==="r") c.innerHTML = `<label>${esc(L)}</label><small>${esc(t("reasonsHint"))}</small>${[0,1,2].map(i=>`<input class="inp" data-r="${i}" maxlength="${LIM.r}" placeholder="${esc(t("reasonPh"))}${i+1}" value="${esc(d.r[i]||"")}">`).join("")}<div class="sugs">${T[G].R.map(s=>`<button data-sr="${esc(s)}">+ ${esc(s)}</button>`).join("")}</div>`;
+  if (id==="il") c.innerHTML = `<label for="iI">${esc(L)}</label><small>${esc(t("ilHint"))}</small><input class="inp" id="iI" maxlength="${LIM.il}" value="${esc(d.il)}">`;
+  if (id==="on") c.innerHTML = `<div class="lb">${esc(L)}</div><small>${esc(t("onHint"))}</small>${T[G].OT.map((ttl,i)=>`<div class="owl">💌 ${esc(ttl)}</div><textarea class="inp" data-on="${i}" maxlength="${LIM.on}" style="min-height:70px">${esc(d.on[i]||"")}</textarea>`).join("")}`;
+  if (id==="pl") c.innerHTML = `<div class="lb">${esc(L)}</div><small>${esc(t("plHint"))}</small>${[0,1,2,3,4].map(i=>`<input class="inp" data-pl="${i}" maxlength="${LIM.pl}" value="${esc(d.pl[i]||"")}">`).join("")}`;
+  if (id==="m") { const songSel = d.m===3 && isSong(d.y);
+    c.innerHTML = `<div class="lb">${esc(t("musicLb"))}</div><small>${esc(t("musicHint"))}</small>
+    <div class="sub2">${esc(t("songsLb"))}</div><small style="margin:0 0 6px">${esc(t("songsHint"))}</small><div class="songs">${SONGS.map(x=>`<button data-song="${x[2]}" class="${songSel&&ytId(d.y)===x[2]?'sel':''}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></button>`).join("")}</div>
+    <div class="sub2">${esc(t("origLb"))}</div><div class="mus">${T[G].M.map((m,i)=>`<button data-m="${i}" class="${(i===d.m && !(i===3&&songSel))?'sel':''}"><span class="e">${m[0]}</span><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div>${i<3?`<span class="lis" data-ls="${i}">${esc(playingDemo===i?t("stop"):t("listen"))}</span>`:""}</button>`).join("")}</div>
+    <div id="ytbox" class="${d.m===3&&!songSel?'':'hide'}" style="margin-top:14px"><label for="iy">${esc(t("ytLb"))}</label><input class="inp" id="iy" inputmode="url" placeholder="${esc(t("ytPh"))}" value="${esc(d.y)}"><small style="margin:8px 0 0">${esc(t("ytHint"))}</small></div>
     <div class="sep"></div><label for="ii">${esc(t("igLb"))} <span class="opt">${esc(t("optional"))}</span></label><small>${esc(t("igHint"))}</small><input class="inp" id="ii" inputmode="url" placeholder="${esc(t("igPh"))}" value="${esc(d.i)}">
-    <div class="sep"></div><label for="id">${esc(t("dateLb"))} <span class="opt">${esc(t("optional"))}</span></label><small>${esc(t("dateHint"))}</small><input class="inp" type="date" id="id" max="${todayStr()}" value="${esc(d.d)}">`;
-  if (step===6) c.innerHTML = `<label>${esc(L[6])}</label><small>${esc(t("stickerHint"))}</small><div class="stk">${STK.map((s,i)=>`<button data-s="${i}" class="${i===d.s?'sel':''}">${s}</button>`).join("")}</div>`;
-  const f = c.querySelector("input,textarea"); if (f && step<2) setTimeout(()=>f.focus({preventScroll:true}),50);
+    <div class="sep"></div><label for="id">${esc(t("dateLb"))} <span class="opt">${esc(t("optional"))}</span></label><small>${esc(t("dateHint"))}</small><input class="inp" type="date" id="id" max="${todayStr()}" value="${esc(d.d)}">`; }
+  if (id==="s") c.innerHTML = `<label>${esc(L)}</label><small>${esc(t("stickerHint"))}</small><div class="stk">${STK.map((s,i)=>`<button data-s="${i}" class="${i===d.s?'sel':''}">${s}</button>`).join("")}</div>`;
+  const f = c.querySelector("input,textarea"); if (f && (id==="f"||id==="t")) setTimeout(()=>f.focus({preventScroll:true}),50);
   upd();
 }
-function upd(){ $("#next").disabled = !valid(step); const ok = !!d.t.trim(); $("#prev").disabled = !ok; $("#prev").style.opacity = ok?1:.5; }
+function upd(){ $("#next").disabled = !valid(sid()); const ok = !!d.t.trim(); $("#prev").disabled = !ok; $("#prev").style.opacity = ok?1:.5; }
 $("#card").addEventListener("input", e => {
   const x = e.target;
   if (x.id==="i0") d.f = x.value; if (x.id==="i1") d.t = x.value; if (x.id==="i2") d.q = x.value;
@@ -456,28 +621,37 @@ $("#card").addEventListener("input", e => {
   if (x.id==="id") d.d = x.value;
   if (x.id==="ii") { d.i = x.value; $("#err").textContent = x.value.trim() && !igId(x.value) ? t("igBad") : ""; }
   if (x.dataset.r) d.r[+x.dataset.r] = x.value;
+  if (x.id==="iI") d.il = x.value;
+  if (x.dataset.on) d.on[+x.dataset.on] = x.value;
+  if (x.dataset.pl) d.pl[+x.dataset.pl] = x.value;
   save(); upd();
 });
 $("#card").addEventListener("click", e => {
   const ls = e.target.closest("[data-ls]");
   if (ls) { e.stopPropagation(); const i=+ls.dataset.ls; if (playingDemo===i) { stopMusic(); playingDemo=-1; } else { stopMusic(); playingDemo=i; startMusic(i); } renderStep(); return; }
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.k) { d.k = b.dataset.k; renderStep(); }
+  if (b.dataset.song) { d.m = 3; d.y = "https://youtu.be/" + b.dataset.song; if (playingDemo>=0) { stopMusic(); playingDemo=-1; } renderStep(); }
   if (b.dataset.l) { d.l = T[G].LT[+b.dataset.l]; renderStep(); }
   if (b.dataset.q) { d.q = b.dataset.q; renderStep(); }
   if (b.dataset.sr) { const i = d.r.findIndex(x=>!x.trim()); d.r[i<0?2:i] = b.dataset.sr; renderStep(); }
   if (b.dataset.s) { d.s = +b.dataset.s; renderStep(); }
-  if (b.dataset.m) { d.m = +b.dataset.m; renderStep(); if (d.m===3) setTimeout(()=>$("#iy")&&$("#iy").focus(),50); }
+  if (b.dataset.m) { d.m = +b.dataset.m; if (d.m===3 && isSong(d.y)) d.y = ""; renderStep(); if (d.m===3) setTimeout(()=>$("#iy")&&$("#iy").focus(),50); }
   save();
 });
 $("#card").addEventListener("keydown", e => { if (e.key==="Enter" && e.target.tagName==="INPUT") { e.preventDefault(); $("#next").click(); } });
 $("#back").onclick = () => { if (step) { step--; renderStep(); } };
 $("#next").onclick = async () => {
-  if (!valid(step)) { $("#err").textContent = step===5 ? (d.i.trim() && !igId(d.i) ? t("igBad") : t("ytBad")) : t("mFill"); return; }
+  if (!valid(sid())) { $("#err").textContent = sid()==="m" ? (d.i.trim() && !igId(d.i) ? t("igBad") : t("ytBad")) : t("mFill"); return; }
   if (playingDemo>=0) { stopMusic(); playingDemo=-1; }
-  if (step<N-1) { step++; renderStep(); scrollTo({top:$("#steps").offsetTop-10,behavior:"smooth"}); return; }
+  if (step<steps().length-1) { step++; renderStep(); scrollTo({top:$("#steps").offsetTop-10,behavior:"smooth"}); return; }
   await finish();
 };
-const clean = () => { const o = { g:G, f:d.f.trim(), t:d.t.trim(), l:d.l.trim(), q:d.q.trim(), r:d.r.map(x=>x.trim()).filter(Boolean), s:d.s, m:d.m };
+const clean = () => { const o = { g:G, f:d.f.trim(), t:d.t.trim(), l:d.l.trim(), s:d.s, m:d.m };
+  if (d.k==="s") { o.k="s"; if (d.il.trim() && d.il.trim()!==T[G].IL) o.il=d.il.trim();
+    const on = d.on.map((x,j)=> x.trim()===T[G].ON[j] ? "" : x.trim()); if (on.some(Boolean)) o.on = on;
+    const pl = d.pl.map((x,j)=> x.trim()===T[G].PL[j] ? 0 : x.trim()).filter(x=>x!==""); if (pl.some(x=>x!==0) || pl.length!==T[G].PL.length) o.pl = pl; }
+  else { o.q = d.q.trim(); o.r = d.r.map(x=>x.trim()).filter(Boolean); }
   if (d.m===3) o.y = ytId(d.y); if (d.d) o.d = d.d; if (igId(d.i)) o.i = igId(d.i); return o; };
 async function finish(){
   const code = await enc(clean());
@@ -499,11 +673,12 @@ $("#prev").onclick = () => { if (d.t.trim()) play(clean(), true); };
 $("#prev2").onclick = () => play(clean(), true);
 $("#demo").onclick = () => { const D = T[G]; const nm = NM(G);
   const y = new Date(); y.setFullYear(y.getFullYear()-2); y.setDate(y.getDate()-47);
-  play({g:G,f:nm[0],t:nm[1],l:D.LT[0],q:D.dq,r:D.R.slice(0,3),s:0,m:G==="en"?0:1,d:y.toISOString().slice(0,10)}, true); };
+  play({g:G,k:d.k,f:nm[0],t:nm[1],l:D.LT[0],q:D.dq,r:D.R.slice(0,3),s:0,m:G==="en"?0:1,y:"",i:"",d:y.toISOString().slice(0,10),il:D.IL,on:D.ON.slice(),pl:D.PL.slice()}, true); };
 document.querySelectorAll("#langs button").forEach(b => b.onclick = () => {
   const old = G; G = b.dataset.g;
   if (d.q === T[old].dq || !d.q.trim()) d.q = T[G].dq;
   if (d.f === NM(old)[0]) d.f = NM(G)[0]; if (d.t === NM(old)[1]) d.t = NM(G)[1];
+  if (d.il === T[old].IL) d.il = T[G].IL; d.on = d.on.map((x,j)=> x===T[old].ON[j] ? T[G].ON[j] : x); d.pl = d.pl.map((x,j)=> x===T[old].PL[j] ? T[G].PL[j] : x);
   d.g = G; save(); applyLang(); renderStep();
 });
 
@@ -648,7 +823,14 @@ function go(n){
   if (n===2) buildReasons();
   if (n===3) heartbeat();
   if (n===4) resetQ();
+  if (n==="X1") resetHold();
+  if (n==="X4") growTree();
+  if (n==="X5") resetCandle();
+  if (n==="X6") buildNotes();
+  if (n==="X8") buildPlans();
+  if (n==="X9") finale();
 }
+const isStory = () => cur && cur.k==="s";
 const afterLetter = () => cur.d ? "D" : afterDays();
 const afterDays = () => cur.i ? "I" : 1;
 const fmtDate = s => { try { const [y,m,dd]=s.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString(t("loc"),{day:"numeric",month:"long",year:"numeric"}); } catch(e){ return s; } };
@@ -670,23 +852,89 @@ function play(o, isPrev){
   const now = new Date(); $("#day").textContent = t("forever",{d:now.toLocaleDateString(t("loc"),{day:"numeric",month:"long",year:"numeric"})});
   $("#ylist").innerHTML = ""; [...o.r, o.q].forEach(x=>{ const p=document.createElement("p"); p.textContent=x; $("#ylist").appendChild(p); });
   $("#env").classList.remove("open"); $("#mus").classList.add("hide"); $("#igf").removeAttribute("src");
-  resetHug();
+  hugA.reset(); hugB.reset();
+  if (o.k==="s") {
+    $("#ilys").textContent = o.il;
+    $("#owT").textContent = o.f ? t("notesT",{f:o.f}) : t("notesA");
+    $("#loveT").textContent = t("loveT",{t:o.t});
+    $("#fus").textContent = o.f ? o.t + " & " + o.f : o.t;
+    $("#fday").textContent = $("#day").textContent;
+    $("#back2").textContent = o.f ? t("sendBack",{f:o.f}) : "";
+  }
   size(); parts = Array.from({length: reduce?0:30}, () => spawn(Math.random()*H));
   cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
-  go(0);
+  go(o.k==="s" ? "X1" : 0);
+}
+function startSound(){ if (cur.y) startYT(cur.y); else if (cur.m<3) startMusic(cur.m); else ac(); $("#mus").classList.toggle("hide", cur.m===4 && !cur.y); setMusBtn(); }
+/* ---- love story screens ---- */
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+let holdT=null, holdV=0, holdDone=false;
+function resetHold(){ holdV=0; holdDone=false; $("#hh").style.setProperty("--p",0); }
+const hh=$("#hh");
+const holdStart = e => { e.preventDefault(); if (holdDone) return; if (!musicOn && !ytPlaying) startSound(); clearInterval(holdT);
+  holdT=setInterval(()=>{ holdV=Math.min(100,holdV+3.2); hh.style.setProperty("--p",holdV);
+    if (holdV>=100){ clearInterval(holdT); holdDone=true; heartBurst(W/2,H*.45,.5); try{navigator.vibrate&&navigator.vibrate(120);}catch(_){} later(()=>go("X2"),900); } },30); };
+const holdEnd = () => { clearInterval(holdT); if (!holdDone) { const dd=setInterval(()=>{ holdV=Math.max(0,holdV-5); hh.style.setProperty("--p",holdV); if(!holdV||holdDone) clearInterval(dd); },30); } };
+hh.addEventListener("pointerdown", holdStart); ["pointerup","pointerleave","pointercancel"].forEach(ev=>hh.addEventListener(ev,holdEnd));
+hh.addEventListener("keydown", e=>{ if((e.key===" "||e.key==="Enter")&&!e.repeat) holdStart(e); }); hh.addEventListener("keyup", holdEnd); hh.addEventListener("contextmenu", e=>e.preventDefault());
+function growTree(){
+  const box=$("#tree"); box.classList.remove("grow"); $("#rX4").classList.add("hide");
+  const pal=["#ff2e7e","#ff5c8a","#ff9bb5","#e8174d","#ffc2d1","#f5d08a"]; let hs="";
+  let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  for (let i=0;i<78;i++){ const a=rnd()*Math.PI*2, r=Math.sqrt(rnd()); const x=160+6.1*r*16*Math.sin(a)**3, y=118-6.1*r*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+    const sc=(.7+rnd()*.9).toFixed(2); hs+=`<use href="#hpth" class="hp" x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${pal[i%pal.length]}" opacity="${(.75+rnd()*.25).toFixed(2)}" style="--sc:${sc};transition-delay:${i*45}ms"/>`; }
+  box.innerHTML = `<svg viewBox="0 0 320 320" aria-hidden="true"><defs><path id="hpth" d="M0 -3 C-3 -9 -11 -5 -7 2 L0 9 L7 2 C11 -5 3 -9 0 -3Z"/></defs>
+    <path d="M160 320 C158 285 156 258 160 222 M160 236 C148 214 128 200 108 186 M160 228 C172 208 192 196 214 184 M160 222 C158 200 162 182 158 160 M128 199 C118 186 112 172 110 160 M196 194 C206 182 212 170 214 158" stroke="#5a2a20" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M160 320 C158 285 156 258 160 222" stroke="#5a2a20" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <ellipse cx="160" cy="318" rx="70" ry="6" fill="#00000044"/><g>${hs}</g></svg>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add("grow")));
+  let line = t("treeNo");
+  if (cur.d) { const [y,m,dd]=cur.d.split("-").map(Number); const days=Math.max(0,Math.floor((new Date()-new Date(y,m-1,dd))/864e5)); line = t("since",{d:fmtDate(cur.d)}) + " · " + t("treeDays",{n:new Intl.NumberFormat(t("loc")).format(days)}); }
+  $("#tl").textContent = line;
+  later(()=>{ heartBurst(W/2,H*.35,.25); $("#rX4").classList.remove("hide"); }, reduce?100:78*45+700);
+}
+function resetCandle(){ $("#cdl").classList.remove("out"); $("#sX5").classList.remove("lit"); $("#wish").classList.remove("on"); $("#rX5").classList.add("hide"); $("#cdh").classList.remove("hide"); }
+function blow(){ const c=$("#cdl"); if (c.classList.contains("out")) return; c.classList.add("out"); $("#cdh").classList.add("hide");
+  later(()=>{ $("#sX5").classList.add("lit"); $("#wish").classList.add("on"); boom(90); chime(); },900); later(()=>$("#rX5").classList.remove("hide"),2000); }
+$("#cdl").addEventListener("click", blow); $("#cdl").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); blow(); } });
+function buildNotes(){
+  const ow=$("#ow"); ow.innerHTML=""; $("#rX6").classList.add("hide"); $("#owm").classList.add("hide");
+  T[G].OT.forEach((ttl,i)=>{ const b=document.createElement("button"); const sp=document.createElement("span"); sp.textContent=ttl; b.appendChild(sp);
+    b.onclick=()=>{ b.classList.add("op"); $("#owmt").textContent=ttl; $("#owmx").textContent=cur.on[i]||""; $("#owm").classList.remove("hide"); const r=b.getBoundingClientRect(); heartBurst(r.left+r.width/2,r.top+r.height/2,.12); };
+    ow.appendChild(b); });
+}
+$("#owmc").onclick = () => { $("#owm").classList.add("hide"); $("#rX6").classList.remove("hide"); };
+$("#owm").addEventListener("click", e => { if (e.target.id==="owm") $("#owmc").click(); });
+$("#rX6").onclick = () => go(cur.l ? "L" : (cur.i ? "I" : "X8"));
+function buildPlans(){
+  const pl=$("#pls"); pl.innerHTML=""; pl.classList.remove("sealed"); $("#plsd").classList.add("hide"); $("#seal").classList.remove("hide"); $("#rX8").classList.add("hide");
+  cur.pl.forEach((x,i)=>{ const lb=document.createElement("label"); const cb=document.createElement("input"); cb.type="checkbox"; cb.value=i; const sp=document.createElement("span"); sp.textContent=x; lb.append(cb,sp); pl.appendChild(lb);
+    cb.addEventListener("change",()=>{ if(cb.checked){ const r=lb.getBoundingClientRect(); heartBurst(r.left+30,r.top+r.height/2,.08); } }); });
+}
+$("#seal").onclick = () => { const pl=$("#pls"); const picked=[...pl.querySelectorAll("input:checked")].map(c=>cur.pl[+c.value]);
+  pl.classList.add("sealed"); pl.querySelectorAll("input").forEach(c=>c.disabled=true);
+  $("#seal").classList.add("hide"); $("#plsd").classList.remove("hide"); heartBurst(); chime();
+  const msg = t("ansMsg") + "\n" + (picked.length ? picked.map(x=>"✅ "+x).join("\n") : "💞") + "\n— " + cur.t;
+  const a=$("#wa2"); a.href="https://wa.me/?text="+encodeURIComponent(msg); a.textContent = cur.f ? t("sendAns",{f:cur.f}) : "WhatsApp 💬";
+  later(()=>$("#rX8").classList.remove("hide"),700); };
+function finale(){
+  heartBurst(); later(()=>boom(180),700); later(()=>rain(120),1500); chime();
+  if (cur.d) { $("#finD").classList.remove("hide"); $("#finH").classList.add("hide");
+    const [y,m,dd]=cur.d.split("-").map(Number); const days=Math.max(0,Math.floor((new Date()-new Date(y,m-1,dd))/864e5)); const nf=new Intl.NumberFormat(t("loc")); const t0=performance.now();
+    const f=now2=>{ const k=Math.min(1,(now2-t0)/(reduce?1:2200)), e=1-Math.pow(1-k,3); $("#fdn").textContent=nf.format(Math.round(days*e)); if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  } else { $("#finD").classList.add("hide"); $("#finH").classList.remove("hide"); }
 }
 function openEnv(){
   const e=$("#env"); if (e.classList.contains("open")) return;
   e.classList.add("open"); boom(60);
-  if (cur.y) startYT(cur.y); else if (cur.m<3) startMusic(cur.m); else ac();
-  $("#mus").classList.toggle("hide", cur.m===4 && !cur.y); setMusBtn();
+  startSound();
   later(()=>go(cur.l ? "L" : afterLetter()), 1900);
 }
 $("#env").addEventListener("click", openEnv);
 $("#env").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openEnv(); } });
-$("#rL").onclick = () => go(afterLetter());
+$("#rL").onclick = () => go(isStory() ? (cur.i ? "I" : "X8") : afterLetter());
 $("#rD").onclick = () => go(afterDays());
-$("#rI").onclick = () => go(1);
+$("#rI").onclick = () => go(isStory() ? "X8" : 1);
 $("#ready").onclick = () => go(2);
 $("#r2").onclick = () => go(3);
 $("#r3").onclick = () => go(4);
@@ -748,27 +996,31 @@ no.addEventListener("pointerdown", dodge);
 no.addEventListener("click", dodge);
 $("#yes").onclick = () => { go(5); heartBurst(); chime(); later(()=>boom(200),900); later(()=>rain(120),1600); try { navigator.vibrate && navigator.vibrate([60,40,60,40,200]); } catch(e){} };
 /* hold to hug */
-let hugT=null, hugV=0, hugDone=false;
-function resetHug(){ hugV=0; hugDone=false; $("#hugf").style.width="0"; $("#hugt").textContent=t("hug"); }
-const hug = $("#hug");
-const hugStart = e => { e.preventDefault(); if (hugDone) return; clearInterval(hugT); hugT=setInterval(()=>{ hugV=Math.min(100,hugV+3); $("#hugf").style.width=hugV+"%";
-  if (hugV>=100){ clearInterval(hugT); hugDone=true; $("#hugt").textContent=t("hugged"); heartBurst(W/2,H*.5,.5); later(()=>heartBurst(W/2,H*.5,.3),300); chime(); try{navigator.vibrate&&navigator.vibrate(300);}catch(_){} } },30); };
-const hugEnd = () => { clearInterval(hugT); if (!hugDone) { const dec2=setInterval(()=>{ hugV=Math.max(0,hugV-4); $("#hugf").style.width=hugV+"%"; if(!hugV||hugDone) clearInterval(dec2); },30); } };
-hug.addEventListener("pointerdown", hugStart); ["pointerup","pointerleave","pointercancel"].forEach(ev=>hug.addEventListener(ev,hugEnd));
-hug.addEventListener("keydown", e=>{ if((e.key===" "||e.key==="Enter")&&!e.repeat) hugStart(e); }); hug.addEventListener("keyup", hugEnd);
-hug.addEventListener("contextmenu", e=>e.preventDefault());
+function makeHug(btn, fill, txt){
+  let tm=null, v=0, done=false;
+  const reset = () => { v=0; done=false; $(fill).style.width="0"; $(txt).textContent=t("hug"); };
+  const start = e => { e.preventDefault(); if (done) return; clearInterval(tm); tm=setInterval(()=>{ v=Math.min(100,v+3); $(fill).style.width=v+"%";
+    if (v>=100){ clearInterval(tm); done=true; $(txt).textContent=t("hugged"); heartBurst(W/2,H*.5,.5); later(()=>heartBurst(W/2,H*.5,.3),300); chime(); try{navigator.vibrate&&navigator.vibrate(300);}catch(_){} } },30); };
+  const end = () => { clearInterval(tm); if (!done) { const dd=setInterval(()=>{ v=Math.max(0,v-4); $(fill).style.width=v+"%"; if(!v||done) clearInterval(dd); },30); } };
+  const el=$(btn); el.addEventListener("pointerdown", start); ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,end));
+  el.addEventListener("keydown", e=>{ if((e.key===" "||e.key==="Enter")&&!e.repeat) start(e); }); el.addEventListener("keyup", end); el.addEventListener("contextmenu", e=>e.preventDefault());
+  return {reset};
+}
+const hugA = makeHug("#hug","#hugf","#hugt"), hugB = makeHug("#hug2","#hugf2","#hugt2");
 
 function toMaker(prefill){
   cancelAnimationFrame(raf); timers.forEach(clearTimeout); stopMusic(true); stopYT();
   $("#show").classList.add("hide"); $("#maker").classList.remove("hide");
-  if (prefill) { G = cur.g || G; d = Object.assign(blank(G), {f:cur.t, t:cur.f, s:cur.s, m:cur.m}); save(); step = 2; }
+  if (prefill) { G = cur.g || G; d = Object.assign(blank(G), {k:cur.k||"p", f:cur.t, t:cur.f, s:cur.s, m:cur.m===3?0:cur.m}); save(); step = 3; }
   if (!preview && location.hash) history.replaceState(null,"",location.pathname+location.search);
   if (!preview || prefill) { $("#final").classList.add("hide"); $("#steps").classList.remove("hide"); if (!prefill) step=0; }
   G = d.g; applyLang(); renderStep(); scrollTo(0,0);
 }
 $("#exit").onclick = () => toMaker(false);
-$("#mk").onclick = () => { G = cur.g || G; d = Object.assign(blank(G), {f:cur.t||""}); save(); preview=false; toMaker(false); step = d.f?1:0; renderStep(); };
+$("#mk").onclick = () => { G = cur.g || G; d = Object.assign(blank(G), {f:cur.t||"", t:""}); save(); preview=false; toMaker(false); step = 0; renderStep(); };
 $("#back1").onclick = () => { preview=false; toMaker(true); };
+$("#mk2").onclick = () => $("#mk").click();
+$("#back2").onclick = () => $("#back1").click();
 
 /* ---------------- route ---------------- */
 async function route(){
