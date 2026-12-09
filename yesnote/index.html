@@ -188,6 +188,8 @@ textarea.inp{resize:none;min-height:84px}
 .dl{font:italic 500 22px var(--serif);color:#ffd9e6}
 .dsm{display:flex;justify-content:center;gap:22px;margin:18px 0 26px;color:#f3c6d9;font-size:14px}
 .dsm b{display:block;font:600 22px Outfit;color:#fff;font-variant-numeric:tabular-nums}
+.igw{width:min(340px,88vw);height:min(62vh,560px);margin:0 auto;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 20px 50px #0008,0 0 0 4px #ffffff33}
+.igw iframe{width:100%;height:100%;border:0;display:block}
 /* reasons */
 .rs{display:flex;flex-direction:column;gap:12px;margin:22px 0 26px}
 .r{min-height:56px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff2a;backdrop-filter:blur(6px);color:#ffe9f5;font-size:15px;padding:12px 16px;transition:.4s}
@@ -259,6 +261,12 @@ textarea.inp{resize:none;min-height:84px}
     <button class="gbtn hide" id="rD" data-t="keep"></button>
   </div></section>
 
+  <section class="scr off" id="sI"><div class="col">
+    <h2 class="script h2" data-t="memT" style="margin-bottom:14px"></h2>
+    <div class="igw"><iframe id="igf" title="Instagram" loading="lazy" allowtransparency="true" scrolling="no" allow="autoplay; encrypted-media"></iframe></div>
+    <button class="gbtn" id="rI" data-t="keep" style="margin-top:18px"></button>
+  </div></section>
+
   <section class="scr off" id="s1"><div class="col">
     <div class="frame"><span class="st" data-st></span><span class="st2" style="left:12%;top:14%">💗</span><span class="st2" style="right:12%;bottom:16%;animation-delay:-1.4s">✨</span></div>
     <h2 class="script" id="hey"></h2>
@@ -318,7 +326,7 @@ en:{ mTitle:"Send a Proposal Link", mSub:"The love letter they can't say no to",
   how:["Write your names, a love letter, your question and the reasons you adore them.","Pick a soundtrack, or add your own song from YouTube.","Preview it, then send the link on WhatsApp.","They open a sealed envelope under the moon… and the No button runs away."],
   L:["What's your name?","Their name?","A little love letter","The question to ask","Reasons you adore them","Your song & your special day","Pick a sticker"],
   phF:"e.g. Ankit", phT:"e.g. Himaani", optional:"(optional)", letterHint:"It types itself out, word by word, on cream paper.", letterPh:"Write from the heart…", inspire:"✍️ Inspire me", reasonsHint:"They tap to reveal each one. One is fine, three is magic.", reasonPh:"Reason #", stickerHint:"It dances on their screen.",
-  musicLb:"Background music", musicHint:"Plays softly when they open the envelope.", ytLb:"Your song (YouTube link)", ytPh:"Paste a YouTube link…", ytHint:"Your song plays in a small player while they read.", ytBad:"That doesn't look like a YouTube link", dateLb:"When did your story begin?", dateHint:"Shows how many days you've loved them.", listen:"▶ Listen", stop:"■ Stop",
+  musicLb:"Background music", musicHint:"Plays softly when they open the envelope.", ytLb:"Your song (YouTube link)", ytPh:"Paste a YouTube link…", ytHint:"Your song plays in a small player while they read.", ytBad:"That doesn't look like a YouTube link", igLb:"An Instagram post or reel", igPh:"Paste an Instagram link…", igHint:"Shows up as a memory she can watch. The post must be public.", igBad:"That doesn't look like an Instagram post link", memT:"A memory I love 📸", dateLb:"When did your story begin?", dateHint:"Shows how many days you've loved them.", listen:"▶ Listen", stop:"■ Stop",
   M:[["🎹","Romantic piano","Soft, cinematic, original"],["🪈","Bansuri & tanpura","Indian flute under the moon"],["🎐","Music box","Sweet and dreamy"],["🎵","Our song","Add a YouTube link"],["🔇","No music",""]],
   Q:["Will you be mine forever? 💍","Will you marry me?","Will you be my Valentine?","Will you go on a date with me?"],
   R:["Of all my favorite things, you're #1","You're the one I can't live without","Your smile fixes my worst days","You make home feel like a person","Every prayer I make has you in it"],
@@ -333,7 +341,7 @@ hi:{ mTitle:"प्रपोज़ल लिंक भेजो", mSub:"एक �
   how:["अपने नाम, एक प्रेम-पत्र, अपना सवाल और प्यार की वजहें लिखो।","एक संगीत चुनो, या YouTube से अपना गाना जोड़ो।","प्रीव्यू देखो और WhatsApp पर लिंक भेजो।","चाँदनी रात में एक बंद लिफ़ाफ़ा खुलेगा… और 'ना' वाला बटन भाग जाएगा।"],
   L:["तुम्हारा नाम?","उनका नाम?","एक छोटा सा प्रेम-पत्र","तुम्हारा सवाल","तुम उन्हें क्यों चाहते हो","तुम्हारा गाना और खास दिन","एक स्टिकर चुनो"],
   phF:"जैसे: अंकित", phT:"जैसे: हिमानी", optional:"(वैकल्पिक)", letterHint:"यह क्रीम कागज़ पर शब्द-दर-शब्द खुद लिखा जाएगा।", letterPh:"दिल से लिखो…", inspire:"✍️ कुछ सुझाओ", reasonsHint:"वो हर वजह टैप करके खोलेंगे। एक भी चलेगी, तीन हों तो जादू।", reasonPh:"वजह #", stickerHint:"यह उनकी स्क्रीन पर नाचेगा।",
-  musicLb:"बैकग्राउंड संगीत", musicHint:"लिफ़ाफ़ा खुलते ही धीरे से बजेगा।", ytLb:"तुम्हारा गाना (YouTube लिंक)", ytPh:"YouTube लिंक यहाँ डालो…", ytHint:"पढ़ते समय तुम्हारा गाना एक छोटे प्लेयर में बजेगा।", ytBad:"यह YouTube लिंक नहीं लग रहा", dateLb:"तुम्हारी कहानी कब शुरू हुई?", dateHint:"दिखेगा कि तुम कितने दिनों से उन्हें चाहते हो।", listen:"▶ सुनो", stop:"■ रोको",
+  musicLb:"बैकग्राउंड संगीत", musicHint:"लिफ़ाफ़ा खुलते ही धीरे से बजेगा।", ytLb:"तुम्हारा गाना (YouTube लिंक)", ytPh:"YouTube लिंक यहाँ डालो…", ytHint:"पढ़ते समय तुम्हारा गाना एक छोटे प्लेयर में बजेगा।", ytBad:"यह YouTube लिंक नहीं लग रहा", igLb:"एक Instagram पोस्ट या रील", igPh:"Instagram लिंक यहाँ डालो…", igHint:"यह एक याद की तरह दिखेगी। पोस्ट पब्लिक होनी चाहिए।", igBad:"यह Instagram पोस्ट का लिंक नहीं लग रहा", memT:"एक याद, जो मुझे बहुत प्यारी है 📸", dateLb:"तुम्हारी कहानी कब शुरू हुई?", dateHint:"दिखेगा कि तुम कितने दिनों से उन्हें चाहते हो।", listen:"▶ सुनो", stop:"■ रोको",
   M:[["🎹","रोमांटिक पियानो","नरम, फ़िल्मी, ओरिजिनल"],["🪈","बाँसुरी और तानपुरा","चाँदनी रात की बाँसुरी"],["🎐","म्यूज़िक बॉक्स","मीठा और सपनों जैसा"],["🎵","हमारा गाना","YouTube लिंक जोड़ो"],["🔇","कोई संगीत नहीं",""]],
   Q:["क्या हम हमेशा साथ रहें? 💍","क्या तुम मुझसे शादी करोगी?","क्या तुम मुझसे शादी करोगे?","क्या तुम मेरी ज़िंदगी बनोगी?"],
   R:["तुम्हारी मुस्कान मेरा पूरा दिन बना देती है","तुम्हारे बिना सब अधूरा लगता है","तुम मेरा सुकून हो","तुम्हारे साथ हर पल खास है","मेरी हर दुआ में तुम हो"],
@@ -348,7 +356,7 @@ hn:{ mTitle:"Proposal Link bhejo", mSub:"Ek love letter jisko koi na nahi bol sa
   how:["Apne naam, ek love letter, apna sawaal aur pyaar ki wajah likho.","Music chuno, ya YouTube se apna gaana add karo.","Preview dekho, phir WhatsApp pe link bhejo.","Chaandni raat mein ek band lifafa khulega… aur 'Na' wala button bhaag jayega."],
   L:["Tumhara naam?","Unka naam?","Ek chhota sa love letter","Tumhara sawaal","Tum unhe kyun chahte ho","Tumhara gaana aur special din","Ek sticker chuno"],
   phF:"jaise: Ankit", phT:"jaise: Himaani", optional:"(optional)", letterHint:"Ye cream paper pe word-by-word khud likha jayega.", letterPh:"Dil se likho…", inspire:"✍️ Kuch suggest karo", reasonsHint:"Woh har wajah tap karke kholenge. Ek bhi chalegi, teen ho toh magic.", reasonPh:"Wajah #", stickerHint:"Ye unki screen pe naachega.",
-  musicLb:"Background music", musicHint:"Lifafa khulte hi dheere se bajega.", ytLb:"Tumhara gaana (YouTube link)", ytPh:"YouTube link paste karo…", ytHint:"Padhte waqt tumhara gaana ek chhote player mein bajega.", ytBad:"Ye YouTube link nahi lag raha", dateLb:"Tumhari kahani kab shuru hui?", dateHint:"Dikhega ki tum kitne dino se unhe chahte ho.", listen:"▶ Suno", stop:"■ Roko",
+  musicLb:"Background music", musicHint:"Lifafa khulte hi dheere se bajega.", ytLb:"Tumhara gaana (YouTube link)", ytPh:"YouTube link paste karo…", ytHint:"Padhte waqt tumhara gaana ek chhote player mein bajega.", ytBad:"Ye YouTube link nahi lag raha", igLb:"Ek Instagram post ya reel", igPh:"Instagram link paste karo…", igHint:"Ye ek yaad ki tarah dikhegi. Post public honi chahiye.", igBad:"Ye Instagram post ka link nahi lag raha", memT:"Ek yaad, jo mujhe bahut pyaari hai 📸", dateLb:"Tumhari kahani kab shuru hui?", dateHint:"Dikhega ki tum kitne dino se unhe chahte ho.", listen:"▶ Suno", stop:"■ Roko",
   M:[["🎹","Romantic piano","Soft, filmy, original"],["🪈","Bansuri & tanpura","Chaandni raat ki bansuri"],["🎐","Music box","Meetha aur dreamy"],["🎵","Hamara gaana","YouTube link add karo"],["🔇","No music",""]],
   Q:["Hamesha ke liye mere saath rahoge? 💍","Kya tum meri banogi? 💍","Kya tum mere banoge? 💍","Mujhse shaadi karogi?"],
   R:["Tumhari smile se mera din ban jaata hai","Tumhare bina sab adhoora hai","Tum mera sukoon ho","Har pal tumhare saath special hai","Meri har dua mein tum ho"],
@@ -373,7 +381,7 @@ function applyLang(){
 const STK = ["🐱","🧸","🥺","🐼","🌹","💍","💑","🕊️","🌙","💐","🦋","💌"];
 const LIM = {f:30,t:30,q:90,r:80,l:700};
 const NM = g => g==="hi" ? ["अंकित","हिमानी"] : ["Ankit","Himaani"];
-const blank = g => ({g, f:NM(g)[0], t:NM(g)[1], l:"", q:T[g].dq, r:["","",""], s:0, m:0, y:"", d:""});
+const blank = g => ({g, f:NM(g)[0], t:NM(g)[1], l:"", q:T[g].dq, r:["","",""], s:0, m:0, y:"", d:"", i:""});
 let d = blank("en");
 try { const sv = JSON.parse(localStorage.getItem("yesnote-v3")||"null"); if (sv && sv.r && T[sv.g]) d = Object.assign(d, sv); } catch(e) {}
 G = d.g;
@@ -390,6 +398,7 @@ async function enc(o){
   if (window.CompressionStream) { try { return "yes-z" + b32(await pipe(u, new CompressionStream("deflate-raw"))); } catch(e) {} }
   return "yes-r" + b32(u);
 }
+const igId = s => { const v=String(s||"").trim(); const m = /instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reel|reels|tv)\/([A-Za-z0-9_-]{5,40})/.exec(v); if (m) return (m[1]==="p"?"p":"reel")+":"+m[2]; return /^(p|reel):[A-Za-z0-9_-]{5,40}$/.test(v) ? v : ""; };
 const ytId = s => { const m = /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/.exec(String(s||"")) || /^([A-Za-z0-9_-]{11})$/.exec(String(s||"").trim()); return m ? m[1] : ""; };
 async function dec(h){
   const m = /^yes-([zr])([a-z2-7]+)$/.exec(h); if (!m) return null;
@@ -401,7 +410,7 @@ async function dec(h){
   return { g, f:s(o.f,LIM.f), t:s(o.t,LIM.t), l:s(o.l,LIM.l), q:s(o.q,LIM.q)||T[g].dq,
     r:(Array.isArray(o.r)?o.r:[]).slice(0,5).map(x=>s(x,LIM.r)).filter(Boolean),
     s:Math.max(0,Math.min(STK.length-1,o.s|0)), m:Math.max(0,Math.min(4,o.m|0)), y:ytId(o.y),
-    d:/^\d{4}-\d{2}-\d{2}$/.test(o.d||"") ? o.d : "" };
+    d:/^\d{4}-\d{2}-\d{2}$/.test(o.d||"") ? o.d : "", i:igId(o.i) };
 }
 
 /* ---------------- maker ---------------- */
@@ -412,7 +421,7 @@ function valid(i){
   if (i===1) return d.t.trim().length>0;
   if (i===3) return d.q.trim().length>0;
   if (i===4) return d.r.filter(x=>x.trim()).length>=1;
-  if (i===5) return d.m!==3 || !!ytId(d.y);
+  if (i===5) return (d.m!==3 || !!ytId(d.y)) && (!d.i.trim() || !!igId(d.i));
   return true;
 }
 const todayStr = () => { const n=new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); };
@@ -432,6 +441,7 @@ function renderStep(){
   if (step===4) c.innerHTML = `<label>${esc(L[4])}</label><small>${esc(t("reasonsHint"))}</small>${[0,1,2].map(i=>`<input class="inp" data-r="${i}" maxlength="${LIM.r}" placeholder="${esc(t("reasonPh"))}${i+1}" value="${esc(d.r[i]||"")}">`).join("")}<div class="sugs">${T[G].R.map(s=>`<button data-sr="${esc(s)}">+ ${esc(s)}</button>`).join("")}</div>`;
   if (step===5) c.innerHTML = `<div class="lb">${esc(t("musicLb"))}</div><small>${esc(t("musicHint"))}</small><div class="mus">${T[G].M.map((m,i)=>`<button data-m="${i}" class="${i===d.m?'sel':''}"><span class="e">${m[0]}</span><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div>${i<3?`<span class="lis" data-ls="${i}">${esc(playingDemo===i?t("stop"):t("listen"))}</span>`:""}</button>`).join("")}</div>
     <div id="ytbox" class="${d.m===3?'':'hide'}" style="margin-top:14px"><label for="iy">${esc(t("ytLb"))}</label><input class="inp" id="iy" inputmode="url" placeholder="${esc(t("ytPh"))}" value="${esc(d.y)}"><small style="margin:8px 0 0">${esc(t("ytHint"))}</small></div>
+    <div class="sep"></div><label for="ii">${esc(t("igLb"))} <span class="opt">${esc(t("optional"))}</span></label><small>${esc(t("igHint"))}</small><input class="inp" id="ii" inputmode="url" placeholder="${esc(t("igPh"))}" value="${esc(d.i)}">
     <div class="sep"></div><label for="id">${esc(t("dateLb"))} <span class="opt">${esc(t("optional"))}</span></label><small>${esc(t("dateHint"))}</small><input class="inp" type="date" id="id" max="${todayStr()}" value="${esc(d.d)}">`;
   if (step===6) c.innerHTML = `<label>${esc(L[6])}</label><small>${esc(t("stickerHint"))}</small><div class="stk">${STK.map((s,i)=>`<button data-s="${i}" class="${i===d.s?'sel':''}">${s}</button>`).join("")}</div>`;
   const f = c.querySelector("input,textarea"); if (f && step<2) setTimeout(()=>f.focus({preventScroll:true}),50);
@@ -444,6 +454,7 @@ $("#card").addEventListener("input", e => {
   if (x.id==="iL") { d.l = x.value; $("#lc").textContent = d.l.length+"/"+LIM.l; }
   if (x.id==="iy") { d.y = x.value; $("#err").textContent = x.value && !ytId(x.value) ? t("ytBad") : ""; }
   if (x.id==="id") d.d = x.value;
+  if (x.id==="ii") { d.i = x.value; $("#err").textContent = x.value.trim() && !igId(x.value) ? t("igBad") : ""; }
   if (x.dataset.r) d.r[+x.dataset.r] = x.value;
   save(); upd();
 });
@@ -461,13 +472,13 @@ $("#card").addEventListener("click", e => {
 $("#card").addEventListener("keydown", e => { if (e.key==="Enter" && e.target.tagName==="INPUT") { e.preventDefault(); $("#next").click(); } });
 $("#back").onclick = () => { if (step) { step--; renderStep(); } };
 $("#next").onclick = async () => {
-  if (!valid(step)) { $("#err").textContent = step===5 ? t("ytBad") : t("mFill"); return; }
+  if (!valid(step)) { $("#err").textContent = step===5 ? (d.i.trim() && !igId(d.i) ? t("igBad") : t("ytBad")) : t("mFill"); return; }
   if (playingDemo>=0) { stopMusic(); playingDemo=-1; }
   if (step<N-1) { step++; renderStep(); scrollTo({top:$("#steps").offsetTop-10,behavior:"smooth"}); return; }
   await finish();
 };
 const clean = () => { const o = { g:G, f:d.f.trim(), t:d.t.trim(), l:d.l.trim(), q:d.q.trim(), r:d.r.map(x=>x.trim()).filter(Boolean), s:d.s, m:d.m };
-  if (d.m===3) o.y = ytId(d.y); if (d.d) o.d = d.d; return o; };
+  if (d.m===3) o.y = ytId(d.y); if (d.d) o.d = d.d; if (igId(d.i)) o.i = igId(d.i); return o; };
 async function finish(){
   const code = await enc(clean());
   const url = (BASE || location.href.split("#")[0]) + "#" + code;
@@ -633,11 +644,13 @@ function go(n){
   document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("off", s.id!=="s"+n));
   if (n==="L") typeLetter();
   if (n==="D") countDays();
+  if (n==="I") { const [k,c]=cur.i.split(":"); const src="https://www.instagram.com/"+k+"/"+c+"/embed/"; if ($("#igf").getAttribute("src")!==src) $("#igf").src=src; }
   if (n===2) buildReasons();
   if (n===3) heartbeat();
   if (n===4) resetQ();
 }
-const afterLetter = () => cur.d ? "D" : 1;
+const afterLetter = () => cur.d ? "D" : afterDays();
+const afterDays = () => cur.i ? "I" : 1;
 const fmtDate = s => { try { const [y,m,dd]=s.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString(t("loc"),{day:"numeric",month:"long",year:"numeric"}); } catch(e){ return s; } };
 function play(o, isPrev){
   cur = o; preview = isPrev; noTries = 0; timers.forEach(clearTimeout); timers=[]; conf=[];
@@ -656,7 +669,7 @@ function play(o, isPrev){
   $("#back1").textContent = o.f ? t("sendBack",{f:o.f}) : "";
   const now = new Date(); $("#day").textContent = t("forever",{d:now.toLocaleDateString(t("loc"),{day:"numeric",month:"long",year:"numeric"})});
   $("#ylist").innerHTML = ""; [...o.r, o.q].forEach(x=>{ const p=document.createElement("p"); p.textContent=x; $("#ylist").appendChild(p); });
-  $("#env").classList.remove("open"); $("#mus").classList.add("hide");
+  $("#env").classList.remove("open"); $("#mus").classList.add("hide"); $("#igf").removeAttribute("src");
   resetHug();
   size(); parts = Array.from({length: reduce?0:30}, () => spawn(Math.random()*H));
   cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
@@ -672,7 +685,8 @@ function openEnv(){
 $("#env").addEventListener("click", openEnv);
 $("#env").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openEnv(); } });
 $("#rL").onclick = () => go(afterLetter());
-$("#rD").onclick = () => go(1);
+$("#rD").onclick = () => go(afterDays());
+$("#rI").onclick = () => go(1);
 $("#ready").onclick = () => go(2);
 $("#r2").onclick = () => go(3);
 $("#r3").onclick = () => go(4);
