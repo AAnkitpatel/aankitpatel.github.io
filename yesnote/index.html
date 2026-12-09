@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YesNote · Proposal Link</title>
+<meta name="claude:search" content="A proposal link maker: fill in five short steps (your name, their name, the question, three reasons, a sticker) and get a shareable interactive love card. The recipient opens a dreamy magenta page with tap-to-reveal reasons, a heartbeat meter, and a Yes/No question where the No button runs away, ending in a confetti 'You said YES' card. Similar to unrejectable proposal or Valentine's 'will you be mine' pages.">
+<meta name="description" content="Someone has a question for you. Open it 💌">
+<meta property="og:title" content="Someone has a question for you 💌">
+<meta property="og:description" content="Tap to open your surprise 💝">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5a0d2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, a little cheeky
+   IDEA: a sealed love note that opens into a tiny show
+   PICTURE: a framed animated sticker over a night-magenta sky with bokeh and drifting hearts
+   COLOUR and TYPE: plum night #2a0a2e → magenta #8a1c6e, hot pink #ff2e7e accent; blush paper for the maker. Dancing Script + Outfit
+   LAYOUT: one phone-width column, one screen per beat */
+:root{color-scheme:light;--pink:#ff2e7e;--rose:#e0115f;--plum:#2a0a2e;--mag:#8a1c6e;--paper:#fff6f4;--ink:#3a1020;--soft:#8c5a68;--line:#f1d6d6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 Outfit,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= MAKER ================= -->
+<style>
+#maker{min-height:100%;background:radial-gradient(120% 60% at 50% 0,#ffe3e6 0,#fff6f4 55%,#fdeee6 100%);padding:0 16px 48px}
+.top{max-width:460px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:14px 2px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff4f8b,#e0115f);display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:0 4px 12px #e0115f44}
+.brand{font:700 20px/1 Outfit;letter-spacing:-.01em}
+.wrap{max-width:460px;margin:0 auto}
+.hero{background:#fff;border-radius:22px;padding:22px 20px;text-align:center;box-shadow:0 10px 30px #c0476014;position:relative;overflow:hidden}
+.hero .ic{width:64px;height:64px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,#ff7aa8,#ff2e7e);display:grid;place-items:center;font-size:32px}
+.hero h1{margin:0;font:700 clamp(26px,7vw,32px)/1.1 Outfit;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:6px 0 12px;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff0f3;color:var(--rose);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+.dots{display:flex;justify-content:center;gap:10px;margin:20px 0 6px}
+.dots span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--soft);transition:.3s}
+.dots span.on{background:var(--rose);color:#fff;width:44px;border-radius:999px}
+.dots span.done{color:var(--rose);font-weight:700}
+.stepl{text-align:center;font-size:13px;color:var(--soft)}
+.bar{height:4px;background:#f6dede;border-radius:4px;margin:12px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#ff7aa8,#e0115f);transition:width .4s}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px #c0476012;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.card label{display:block;font-weight:600;font-size:17px;margin-bottom:10px}
+.card small{display:block;color:var(--soft);margin:-4px 0 12px;font-size:14px}
+.inp{width:100%;font:16px Outfit;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fffdfc;color:var(--ink);outline:none;transition:.2s}
+.inp:focus{border-color:#e0115f;box-shadow:0 0 0 4px #ff2e7e1f}
+textarea.inp{resize:none;min-height:84px}
+.inp+.inp{margin-top:10px}
+.cnt{text-align:right;font-size:12px;color:var(--soft);margin-top:4px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sugs button{background:#fff0f3;color:var(--rose);border-radius:999px;padding:8px 12px;font-size:13px;min-height:36px}
+.stk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stk button{aspect-ratio:1;border-radius:16px;background:#fff6f8;border:2px solid transparent;font-size:34px;display:grid;place-items:center;transition:.2s;position:relative}
+.stk button.sel{border-color:var(--rose);background:#ffe8ee;transform:scale(1.03)}
+.stk button em{position:absolute;bottom:6px;font:500 11px Outfit;color:var(--soft);font-style:normal}
+.nav{display:flex;gap:12px;margin-top:16px}
+.btn{flex:1;min-height:52px;border-radius:999px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn.pri{background:linear-gradient(90deg,#e0115f,#ff2e7e);color:#fff;box-shadow:0 8px 20px #e0115f40}
+.btn.pri:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.btn.sec{flex:0 0 108px;background:#fff;color:var(--ink);box-shadow:0 2px 8px #0000000d}
+.btn.ghost{width:100%;background:linear-gradient(90deg,#ffe3ec,#fff2e6);color:var(--rose);margin-top:14px}
+.err{color:var(--rose);font-size:13px;margin-top:8px;min-height:18px}
+.done{text-align:center}
+.done .big{font-size:52px;animation:beat 1.2s infinite}
+.done h2{margin:6px 0 4px;font:700 26px/1.15 Outfit}
+.link{display:flex;gap:8px;margin:16px 0 10px}
+.link input{flex:1;font:14px Outfit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfc;color:var(--soft)}
+.link button{flex:0 0 auto;padding:0 18px;border-radius:12px;background:var(--rose);color:#fff;font-weight:600;min-height:46px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;text-decoration:none;margin-top:6px}
+.note{font-size:13px;color:var(--soft);margin-top:12px;text-align:center}
+.how{margin-top:28px}
+.how h3{font:700 22px/1.2 Outfit;margin:0 0 10px}
+.how ol{margin:0;padding-left:20px;color:var(--soft)}
+.how li{margin:6px 0}
+</style>
+<div id="maker">
+  <div class="top"><div class="logo">💌</div><div class="brand">YesNote</div></div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="ic">💞</div>
+      <h1>Send a Proposal Link</h1>
+      <p>The love card they can't say no to</p>
+      <button class="chip" id="demo">▶ See a live example first</button>
+    </div>
+
+    <div id="steps">
+      <div class="dots" id="dots"></div>
+      <div class="stepl" id="stepl"></div>
+      <div class="bar"><i id="barf"></i></div>
+      <div class="card" id="card"></div>
+      <div class="err" id="err"></div>
+      <div class="nav">
+        <button class="btn sec" id="back">‹ Back</button>
+        <button class="btn pri" id="next">Next ›</button>
+      </div>
+      <button class="btn ghost" id="prev">👀 Preview my gift</button>
+    </div>
+
+    <div id="final" class="card done hide">
+      <div class="big">💖</div>
+      <h2>Your proposal link is ready</h2>
+      <p style="color:var(--soft);margin:0" id="fsub"></p>
+      <div class="link"><input id="out" readonly aria-label="Your link"><button id="copy">Copy</button></div>
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="btn ghost" id="prev2">👀 Preview it again</button>
+      <button class="btn ghost" id="edit" style="margin-top:10px">✏️ Edit details</button>
+      <p class="note">Only you see the preview. They see the full surprise when they open the link.</p>
+    </div>
+
+    <div class="how">
+      <h3>How it works</h3>
+      <ol>
+        <li>Fill in five quick steps: names, your question, three reasons, a sticker.</li>
+        <li>Preview the whole experience exactly as they'll see it.</li>
+        <li>Copy your link or send it straight on WhatsApp.</li>
+        <li>They tap through your reasons, watch the heartbeat hit 100%, and try (and fail) to press No.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SHOW ================= -->
+<style>
+#show{position:fixed;inset:0;color:#fff;background:radial-gradient(90% 60% at 50% 18%,#8e1a4a 0,#5a0d2e 45%,#2a0614 100%);overflow:hidden}
+#show::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 100%,#f5c97a22,transparent 70%);pointer-events:none}
+.gold{color:#f5d08a}
+/* envelope */
+.env{position:relative;width:min(300px,78vw);aspect-ratio:3/2;margin:10px auto 30px;perspective:900px;cursor:pointer}
+.env .body{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#fbe9dc,#f0cdbb);box-shadow:0 20px 50px #0008}
+.env .body::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to top right,transparent 49.5%,#e6b9a3 50%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49.5%,#e6b9a3 50%) right/50% 100% no-repeat;opacity:.6}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top;background:linear-gradient(170deg,#f7dccb,#e8bfa9);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .9s cubic-bezier(.5,0,.3,1);z-index:3;border-radius:10px 10px 0 0}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env .paper{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:#fffaf3;border-radius:6px;z-index:1;transition:transform 1s .6s cubic-bezier(.3,1.3,.5,1);display:grid;place-items:center;font:28px 'Great Vibes',cursive;color:#9b1c46}
+.env.open .paper{transform:translateY(-55%)}
+.env:not(.open) .paper{color:transparent}
+.seal{position:absolute;left:50%;top:58%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0475f,#9b0f2e 60%,#6e0820);box-shadow:0 4px 12px #0006,inset 0 -3px 6px #0004;display:grid;place-items:center;font-size:26px;z-index:4;transition:.5s;animation:beat 1.6s infinite}
+.env.open .seal{opacity:0;transform:scale(.4) rotate(40deg)}
+.hint{font:italic 500 18px 'Cormorant Garamond',serif;color:#f6d4df}
+/* letter */
+.letter{background:linear-gradient(175deg,#fffaf2,#f9ecdc);color:#4a1424;border-radius:6px;padding:26px 22px 22px;text-align:left;box-shadow:0 24px 60px #0009;position:relative;max-height:62vh;overflow:auto;margin-bottom:24px}
+.letter::before{content:"";position:absolute;inset:8px;border:1px solid #d9a96a66;border-radius:3px;pointer-events:none}
+.letter .to{font:34px/1 'Great Vibes',cursive;color:#9b1c46;margin-bottom:12px}
+.letter .tx{font:italic 500 20px/1.55 'Cormorant Garamond',serif;white-space:pre-wrap;min-height:4em}
+.letter .tx::after{content:"|";animation:blink 1s steps(1) infinite;color:#9b1c46}
+.letter.typed .tx::after{display:none}
+.letter .from{font:30px 'Great Vibes',cursive;color:#9b1c46;text-align:right;margin-top:14px;opacity:0;transition:1s}
+.letter.typed .from{opacity:1}
+@keyframes blink{50%{opacity:0}}
+.music{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;z-index:9;background:#ffffff1f;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;min-height:36px;backdrop-filter:blur(6px)}
+.day{font:italic 500 17px 'Cormorant Garamond',serif;color:#9b1c46;margin-top:6px}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bok{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd6f0aa,#d06fb655 45%,transparent 70%);filter:blur(2px);opacity:.45;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(20px,-30px) scale(1.1)}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 22px 40px;text-align:center;transition:opacity .5s,transform .5s}
+.scr.off{opacity:0;transform:translateY(16px);pointer-events:none}
+.col{width:100%;max-width:400px}
+.script{font:700 clamp(30px,9vw,44px)/1.15 'Dancing Script',cursive;margin:0;text-shadow:0 2px 18px #ff2e7e66;text-wrap:balance}
+.sub{color:#f4cfe6;margin:8px 0 22px;font-size:15px}
+.frame{width:min(320px,82vw);aspect-ratio:16/10;margin:0 auto 26px;border-radius:18px;border:3px solid #ffffffcc;box-shadow:0 10px 40px #0006,0 0 0 6px #ff7ac922;background:linear-gradient(160deg,#ffd5e5,#ffb0cf 60%,#ff8fb8);display:grid;place-items:center;overflow:hidden;position:relative}
+.frame .st{font-size:min(78px,20vw);animation:wob 1.6s ease-in-out infinite}
+.frame .st2{position:absolute;font-size:26px;animation:float 3s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.gbtn{min-height:50px;padding:0 30px;border-radius:999px;background:linear-gradient(90deg,#c2123f,#e83e6c);color:#fff;font-weight:600;font-size:16px;box-shadow:0 0 0 6px #ff2e7e22,0 10px 30px #e0115f66;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px #ff2e7e14,0 10px 40px #e0115f99}}
+.rs{display:flex;flex-direction:column;gap:12px;margin:22px 0 26px}
+.r{min-height:56px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff2a;backdrop-filter:blur(6px);color:#ffe9f5;font-size:15px;padding:12px 16px;transition:.4s;text-align:left}
+.r.tap{text-align:center;color:#f7d4e9}
+.r.tap:not(:disabled){animation:nudge 1.6s ease-in-out infinite}
+.r:disabled{opacity:.45}
+.r.open{font:700 22px/1.25 'Dancing Script',cursive;background:#ffffff22;border-color:#ffffff55;animation:flip .5s ease}
+@keyframes flip{from{transform:rotateX(90deg)}}
+@keyframes nudge{50%{transform:scale(1.02)}}
+.pct{font:700 clamp(54px,16vw,72px)/1 Outfit;margin:14px 0 12px;font-variant-numeric:tabular-nums}
+.meter{height:12px;border-radius:12px;background:#ffffff22;overflow:hidden;width:100%;max-width:300px;margin:0 auto}
+.meter i{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,#ff7aa8,#ff2e7e,#d43ab8);box-shadow:0 0 12px #ff2e7e}
+.otc{font:700 26px 'Dancing Script',cursive;color:#ffc1e0;margin:18px 0;opacity:0;transition:.6s}
+.otc.on{opacity:1}
+.ring{font-size:46px;animation:float 2.4s ease-in-out infinite;display:inline-block;margin-bottom:8px}
+.qa{position:relative;height:150px;width:100%;margin-top:26px}
+.yes,.no{position:absolute;top:30px;min-height:50px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .25s,left .35s cubic-bezier(.3,1.6,.5,1),top .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.yes{left:calc(50% - 130px);padding:0 30px;background:linear-gradient(90deg,#e0115f,#ff2e7e);color:#fff;box-shadow:0 0 30px #ff2e7e99;z-index:2}
+.no{left:calc(50% + 20px);padding:0 24px;background:#ffffff1c;border:1px solid #ffffff44;color:#fff;backdrop-filter:blur(6px)}
+.tease{position:absolute;left:0;right:0;top:108px;font-size:14px;color:#f7cbe3;min-height:20px}
+.say{font-size:12px;color:#e9a9cc;margin-top:6px;opacity:.8}
+.say b{font-weight:600}
+.yc{background:linear-gradient(170deg,#ffe4ef,#ffc6dc);color:#5a1035;border-radius:24px;padding:16px 18px 20px;box-shadow:0 20px 60px #0007;margin-top:16px;max-height:62vh;overflow:auto}
+.yc .frame{width:100%;margin-bottom:14px;border-color:#fff}
+.yc .script{color:#c2185b;text-shadow:none;font-size:34px}
+.yc p{margin:10px 0}
+.yc .sig{font:700 22px 'Dancing Script',cursive;color:#c2185b}
+.yc a,.yc button.lnk{display:inline-block;background:none;color:#c2185b;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px;font-size:15px}
+.exit{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:9;background:#ffffff22;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;min-height:36px;backdrop-filter:blur(6px)}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+</style>
+<div id="show" class="hide">
+  <canvas id="sky"></canvas>
+  <div id="boks"></div>
+  <button class="exit hide" id="exit">✕ Exit preview</button>
+  <button class="music hide" id="mus">🎵 Music on</button>
+
+  <section class="scr" id="s0"><div class="col">
+    <p class="hint" id="for"></p>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="body"></div><div class="paper">for you…</div><div class="flap"></div><div class="seal">❤️</div>
+    </div>
+    <p class="hint">Tap the seal to open 💌</p>
+  </div></section>
+
+  <section class="scr off" id="sL"><div class="col">
+    <div class="letter" id="let"><div class="to" id="lto"></div><div class="tx" id="ltx"></div><div class="from" id="lfrom"></div></div>
+    <button class="gbtn hide" id="rL" data-go="2">Keep going 💗</button>
+  </div></section>
+
+  <section class="scr off" id="s1"><div class="col">
+    <div class="frame"><span class="st" data-st></span><span class="st2" style="left:12%;top:14%">💗</span><span class="st2" style="right:12%;bottom:16%;animation-delay:-1.4s">✨</span></div>
+    <h2 class="script" id="hey"></h2>
+    <p class="sub">There's something I've been wanting to ask you…</p>
+    <button class="gbtn" id="ready">I'm ready ✨</button>
+  </div></section>
+
+  <section class="scr off" id="s2"><div class="col">
+    <h2 class="script" style="font-size:30px">A few reasons I adore you…</h2>
+    <div class="rs" id="rs"></div>
+    <button class="gbtn hide" id="r2" data-go="3">There's more… 💓</button>
+  </div></section>
+
+  <section class="scr off" id="s3"><div class="col">
+    <h2 class="script" style="font-size:30px">My heartbeat when I think of you</h2>
+    <div class="pct" id="pct">0%</div>
+    <div class="meter"><i id="mf"></i></div>
+    <div class="otc" id="otc">Off the charts 💗</div>
+    <button class="gbtn hide" id="r3" data-go="4">Okay, ask me 😍</button>
+  </div></section>
+
+  <section class="scr off" id="s4"><div class="col">
+    <div class="ring">💍</div>
+    <h2 class="script" id="q"></h2>
+    <div class="qa" id="qa">
+      <button class="yes" id="yes">Yes 💖</button>
+      <button class="no" id="no">No 🙈</button>
+      <div class="tease" id="tease"></div>
+    </div>
+    <div class="say">SAY <b>YES</b> 💖</div>
+  </div></section>
+
+  <section class="scr off" id="s5"><div class="col">
+    <h2 class="script">You said YES! 💍</h2>
+    <div class="yc">
+      <div class="frame"><span class="st" data-st></span><span class="st2" style="left:10%;top:12%">💞</span></div>
+      <h3 class="script" style="margin:0">You said YES! 💍</h3>
+      <div id="ylist"></div>
+      <div class="sig" id="sig"></div>
+      <div class="day" id="day"></div>
+      <div style="margin-top:12px"><button class="lnk" id="mk">Make your own 💗</button><br><button class="lnk" id="back1"></button></div>
+    </div>
+  </div></section>
+
+  <canvas id="fx"></canvas>
+</div>
+
+<script>
+{
+const BASE = "";
+const $ = s => document.querySelector(s);
+const STK = [["🐱","Kitty"],["🧸","Teddy"],["🥺","Puppy eyes"],["🐼","Panda"],["🌹","Rose"],["💍","Ring"],["💑","Us"],["🕊️","Doves"],["🌙","Moon"],["💐","Bouquet"],["🦋","Flutter"],["💌","Letter"]];
+const SUGQ = ["Will you be mine forever?","Will you marry me?","Will you be my Valentine?","Will you go on a date with me?"];
+const SUGR = ["Of all my favorite things, you're #1","You're the one I can't live without","Your smile fixes my worst days","You make home feel like a person","You laugh at my terrible jokes"];
+const TEASE = ["try the other one 👉","pick yes already!","are you sure? 🥺","nope, not an option","my heart can't take this 💔","the Yes button is right there…","okay No has left the chat 👋"];
+const LIM = {f:30,t:30,q:90,r:80,l:600};
+const SUGL = ["From the moment you walked into my life, everything got softer, brighter, and a little more magical. I don't want a single tomorrow without you in it.","I've rewritten this a hundred times, but it always comes back to one thing: it's you. It has always been you."];
+let d = {f:"",t:"",l:"",q:"Will you be mine forever?",r:["","",""],s:0};
+try { const sv = JSON.parse(localStorage.getItem("yesnote-draft")||"null"); if (sv && sv.r) d = Object.assign(d, sv); } catch(e) {}
+const save = () => { try { localStorage.setItem("yesnote-draft", JSON.stringify(d)); } catch(e) {} };
+let step = 0, preview = false, cur = null;
+
+/* ---------- encoding: JSON -> deflate -> base32 (hash-safe: a-z 2-7) ---------- */
+const A = "abcdefghijklmnopqrstuvwxyz234567";
+const b32 = u => { let o="",v=0,b=0; for (const x of u){ v=(v<<8)|x; b+=8; while(b>=5){ o+=A[(v>>>(b-5))&31]; b-=5; } } if(b) o+=A[(v<<(5-b))&31]; return o; };
+const unb32 = s => { const o=[]; let v=0,b=0; for (const c of s){ const i=A.indexOf(c); if(i<0) throw 0; v=(v<<5)|i; b+=5; if(b>=8){ o.push((v>>>(b-8))&255); b-=8; } } return new Uint8Array(o); };
+const pipe = async (u, T) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
+async function enc(o){
+  const u = new TextEncoder().encode(JSON.stringify(o));
+  if (window.CompressionStream) { try { return "yes-z" + b32(await pipe(u, new CompressionStream("deflate-raw"))); } catch(e) {} }
+  return "yes-r" + b32(u);
+}
+async function dec(h){
+  const m = /^yes-([zr])([a-z2-7]+)$/.exec(h); if (!m) return null;
+  let u = unb32(m[2]);
+  if (m[1] === "z") u = await pipe(u, new DecompressionStream("deflate-raw"));
+  const o = JSON.parse(new TextDecoder().decode(u));
+  const s = (x,n) => String(x||"").slice(0,n);
+  return { f:s(o.f,LIM.f), t:s(o.t,LIM.t), l:s(o.l,LIM.l), q:s(o.q,LIM.q)||"Will you be mine?", r:(Array.isArray(o.r)?o.r:[]).slice(0,3).map(x=>s(x,LIM.r)).filter(Boolean), s:Math.max(0,Math.min(STK.length-1,o.s|0)) };
+}
+
+/* ---------- maker ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LABELS = ["What's your name?","Their name?","A little love letter","The question to ask","Three reasons you adore them","Pick a sticker"];
+const N = LABELS.length;
+function valid(i){
+  if (i===0) return d.f.trim().length>0;
+  if (i===1) return d.t.trim().length>0;
+  if (i===3) return d.q.trim().length>0;
+  if (i===4) return d.r.filter(x=>x.trim()).length>=1;
+  return true;
+}
+function renderStep(){
+  $("#dots").innerHTML = LABELS.map((_,i)=>`<span class="${i===step?'on':i<step?'done':''}">${i<step?'✓':i+1}</span>`).join("");
+  $("#stepl").textContent = `Step ${step+1} of ${N} · ${LABELS[step]}`;
+  $("#barf").style.width = ((step+1)/N*100)+"%";
+  $("#back").style.visibility = step ? "visible" : "hidden";
+  $("#next").textContent = step===N-1 ? "Create my link 💌" : "Next ›";
+  $("#err").textContent = "";
+  const c = $("#card");
+  if (step===0) c.innerHTML = `<label for="i0">What's your name?</label><input class="inp" id="i0" maxlength="${LIM.f}" placeholder="e.g. Arjun" value="${esc(d.f)}" autocomplete="given-name">`;
+  if (step===1) c.innerHTML = `<label for="i1">Their name?</label><input class="inp" id="i1" maxlength="${LIM.t}" placeholder="e.g. Priya" value="${esc(d.t)}">`;
+  if (step===2) c.innerHTML = `<label for="iL">A little love letter <span style="font-weight:400;color:var(--soft);font-size:14px">(optional)</span></label><small>It types itself out, word by word, on fancy paper.</small><textarea class="inp" id="iL" maxlength="${LIM.l}" style="min-height:140px" placeholder="Write from the heart…">${esc(d.l)}</textarea><div class="cnt" id="lc">${d.l.length}/${LIM.l}</div><div class="sugs">${SUGL.map((s,i)=>`<button data-l="${i}">✍️ Inspire me ${i+1}</button>`).join("")}</div>`;
+  if (step===3) c.innerHTML = `<label for="i2">The question to ask</label><textarea class="inp" id="i2" maxlength="${LIM.q}">${esc(d.q)}</textarea><div class="sugs">${SUGQ.map(s=>`<button data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+  if (step===4) c.innerHTML = `<label>Three reasons you adore them</label><small>They'll tap to reveal each one. One is fine, three is magic.</small>${[0,1,2].map(i=>`<input class="inp" data-r="${i}" maxlength="${LIM.r}" placeholder="Reason #${i+1}" value="${esc(d.r[i]||"")}">`).join("")}<div class="sugs">${SUGR.map(s=>`<button data-sr="${esc(s)}">+ ${esc(s)}</button>`).join("")}</div>`;
+  if (step===5) c.innerHTML = `<label>Pick a sticker</label><small>It dances on their screen from the first second.</small><div class="stk">${STK.map((s,i)=>`<button data-s="${i}" class="${i===d.s?'sel':''}" aria-label="${s[1]}">${s[0]}<em>${s[1]}</em></button>`).join("")}</div>`;
+  const f = c.querySelector("input,textarea"); if (f && step<4) setTimeout(()=>f.focus({preventScroll:true}),50);
+  upd();
+}
+function upd(){ $("#next").disabled = !valid(step); const ok = d.t.trim(); $("#prev").disabled = !ok; $("#prev").style.opacity = ok?1:.5; }
+$("#card").addEventListener("input", e => {
+  const t = e.target;
+  if (t.id==="i0") d.f = t.value; if (t.id==="i1") d.t = t.value; if (t.id==="i2") d.q = t.value; if (t.id==="iL") { d.l = t.value; const lc=$("#lc"); if(lc) lc.textContent = d.l.length+"/"+LIM.l; }
+  if (t.dataset.r) d.r[+t.dataset.r] = t.value;
+  save(); upd();
+});
+$("#card").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.l) { d.l = SUGL[+b.dataset.l]; renderStep(); }
+  if (b.dataset.q) { d.q = b.dataset.q; renderStep(); }
+  if (b.dataset.sr) { const i = d.r.findIndex(x=>!x.trim()); d.r[i<0?2:i] = b.dataset.sr; renderStep(); }
+  if (b.dataset.s) { d.s = +b.dataset.s; renderStep(); }
+  save();
+});
+$("#card").addEventListener("keydown", e => { if (e.key==="Enter" && e.target.tagName==="INPUT") { e.preventDefault(); $("#next").click(); } });
+$("#back").onclick = () => { if (step) { step--; renderStep(); } };
+$("#next").onclick = async () => {
+  if (!valid(step)) { $("#err").textContent = "Fill this in to continue 💗"; return; }
+  if (step<N-1) { step++; renderStep(); return; }
+  await finish();
+};
+const clean = () => ({ f:d.f.trim(), t:d.t.trim(), l:d.l.trim(), q:d.q.trim(), r:d.r.map(x=>x.trim()).filter(Boolean), s:d.s });
+async function finish(){
+  const code = await enc(clean());
+  const url = (BASE || location.href.split("#")[0]) + "#" + code;
+  $("#out").value = url;
+  $("#fsub").textContent = `For ${d.t.trim()}, from ${d.f.trim()} 💌`;
+  const msg = `${d.f.trim()} has a question for you 💌 Tap to open it 💝\n${url}`;
+  $("#wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  $("#steps").classList.add("hide"); $("#final").classList.remove("hide");
+  $("#final").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("#copy").onclick = async () => {
+  const i = $("#out");
+  try { await navigator.clipboard.writeText(i.value); } catch(e) { i.select(); try { document.execCommand("copy"); } catch(_){} }
+  $("#copy").textContent = "Copied ✓"; setTimeout(()=>$("#copy").textContent="Copy",1800);
+};
+$("#edit").onclick = () => { $("#final").classList.add("hide"); $("#steps").classList.remove("hide"); step=0; renderStep(); };
+const doPrev = () => play(clean(), true);
+$("#prev").onclick = () => { if (d.t.trim()) doPrev(); };
+$("#prev2").onclick = doPrev;
+$("#demo").onclick = () => play({f:"Arjun",t:"Priya",l:SUGL[0],q:"Will you be mine forever?",r:["Of all my favorite things, you're #1","You're the one I can't live without","Be mine forever?"],s:0}, true);
+
+/* ---------- sky: floating hearts + sparkles ---------- */
+const sky = $("#sky"), sx = sky.getContext("2d");
+const fx = $("#fx"), fxc = fx.getContext("2d");
+const EM = ["💗","💖","❤️","💕","✨","💞","🌸"];
+let parts = [], conf = [], W=0, H=0, raf=0, DPR=Math.min(2,devicePixelRatio||1);
+function size(){ W=innerWidth; H=innerHeight; for (const c of [sky,fx]) { c.width=W*DPR; c.height=H*DPR; c.getContext("2d").setTransform(DPR,0,0,DPR,0,0); } }
+addEventListener("resize", size);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function spawn(y){ const k=Math.random(); return {k:k<.55?"petal":k<.8?"heart":"star", x:Math.random()*W, y:y??-30, v:.5+Math.random()*.9, s:8+Math.random()*12, e:EM[Math.random()*EM.length|0], w:Math.random()*6, r:Math.random()*6, vr:(Math.random()-.5)*.03, o:.5+Math.random()*.5, c:["#ff5c8a","#e8174d","#ff9bb5","#c40f3f"][Math.random()*4|0]}; }
+function petal(p,t){ sx.save(); sx.translate(p.x,p.y); sx.rotate(p.r); sx.scale(1,Math.abs(Math.sin(t/700+p.w))*.6+.4); const g=sx.createRadialGradient(-p.s*.2,-p.s*.2,1,0,0,p.s); g.addColorStop(0,"#ffc2d1"); g.addColorStop(1,p.c); sx.fillStyle=g; sx.beginPath(); sx.moveTo(0,-p.s); sx.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.7,0,p.s); sx.bezierCurveTo(-p.s*.7,p.s*.7,-p.s*.9,-p.s*.6,0,-p.s); sx.fill(); sx.restore(); }
+function loop(t){
+  sx.clearRect(0,0,W,H);
+  for (const p of parts){ p.r+=p.vr; p.x+=Math.sin(t/1100+p.w)*.5;
+    if (p.k==="star"){ p.y-=p.v*.15; if(p.y<-30) p.y=H+30; sx.globalAlpha=p.o*(.4+.6*Math.abs(Math.sin(t/600+p.w))); sx.fillStyle="#f5d08a"; sx.beginPath(); sx.arc(p.x,p.y,p.s/7,0,7); sx.fill(); }
+    else if (p.k==="heart"){ p.y-=p.v*.7; if(p.y<-30) { Object.assign(p,spawn()); p.y=H+30; } sx.globalAlpha=p.o*.8; sx.font=p.s*1.4+"px serif"; sx.fillText(p.e,p.x,p.y); }
+    else { p.y+=p.v; if(p.y>H+30) Object.assign(p,spawn()); sx.globalAlpha=p.o; petal(p,t); } }
+  sx.globalAlpha=1;
+  fxc.clearRect(0,0,W,H);
+  conf = conf.filter(c=>c.y<H+20 && c.l-->0);
+  for (const c of conf){ if (c.heart){ c.vx*=.95; c.vy=c.vy*.95+.04; } else { c.vy+=.12; c.vx*=.99; } c.x+=c.vx; c.y+=c.vy; c.r+=c.vr; fxc.save(); fxc.translate(c.x,c.y); fxc.rotate(c.r); fxc.fillStyle=c.c; if(c.h){fxc.font="16px serif";fxc.fillText(c.h,-8,8);} else fxc.fillRect(-4,-2,8,4); fxc.restore(); }
+  raf = requestAnimationFrame(loop);
+}
+function heartBurst(){
+  if (reduce) return;
+  for (let i=0;i<120;i++){ const a=i/120*Math.PI*2, hx=16*Math.sin(a)**3, hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)), k=.42;
+    conf.push({x:W/2,y:H*.4,vx:hx*k,vy:hy*k,g:0,r:0,vr:0,c:["#ff2e7e","#ff9bb5","#f5d08a","#fff"][i%4],l:150,h:i%6===0?"💖":null,heart:1}); }
+}
+function boom(n=140, hearts=false){
+  if (reduce) return;
+  const C=["#ff2e7e","#ffd23f","#3ec7ff","#7cff8b","#ff8fd8","#ffffff","#b388ff"];
+  for (let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, sp=4+Math.random()*8; conf.push({x:W/2,y:H*.35,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[i%C.length],l:260,h:hearts&&i%5===0?EM[i%3]:null}); }
+}
+function rain(n=80){ if (reduce) return; for(let i=0;i<n;i++) conf.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:0,vr:(Math.random()-.5)*.2,c:["#ff2e7e","#ffd23f","#3ec7ff","#7cff8b","#fff"][i%5],l:400}); }
+$("#boks").innerHTML = [[8,70,180],[70,78,220],[-6,30,120],[80,20,140],[40,88,160],[60,50,90]].map(([l,t,s],i)=>`<i class="bok" style="left:${l}%;top:${t}%;width:${s}px;height:${s}px;animation-delay:${-i*2}s"></i>`).join("");
+
+/* ---------- the show ---------- */
+let noTries = 0, timers = [];
+const later = (f,ms) => timers.push(setTimeout(f,ms));
+function go(n){
+  document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("off", s.id!=="s"+n));
+  if (n==="L") typeLetter();
+  if (n===2) buildReasons();
+  if (n===3) heartbeat();
+  if (n===4) resetQ();
+}
+function play(o, isPrev){
+  cur = o; preview = isPrev; noTries = 0; timers.forEach(clearTimeout); timers=[]; conf=[];
+  $("#maker").classList.add("hide"); $("#show").classList.remove("hide");
+  $("#exit").classList.toggle("hide", !isPrev);
+  document.querySelectorAll("[data-st]").forEach(e=>e.textContent = STK[o.s][0]);
+  $("#hey").textContent = "Hey " + o.t;
+  $("#q").textContent = o.q;
+  $("#sig").textContent = o.f ? "— " + o.f : "";
+  $("#back1").textContent = o.f ? `…or send ${o.f} one back ↩` : "";
+  $("#ylist").innerHTML = ""; [...o.r, o.q].forEach(x=>{ const p=document.createElement("p"); p.textContent=x; $("#ylist").appendChild(p); });
+  $("#for").textContent = o.f ? `${o.f} sent you something 💝` : "Someone sent you something 💝";
+  $("#lto").textContent = "My dearest " + o.t + ",";
+  $("#lfrom").textContent = o.f ? "Forever yours, " + o.f : "Forever yours";
+  const now = new Date();
+  $("#day").textContent = "Our forever began on " + now.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+  $("#env").classList.remove("open"); $("#mus").classList.add("hide");
+  size(); parts = Array.from({length: reduce?0:34}, () => spawn(Math.random()*H));
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  go(0);
+}
+/* ---------- envelope + letter ---------- */
+function openEnv(){
+  const e=$("#env"); if (e.classList.contains("open")) return;
+  e.classList.add("open"); startMusic(); boom(60,true);
+  later(()=>go(1), 1900);
+}
+$("#env").addEventListener("click", openEnv);
+$("#env").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openEnv(); } });
+$("#ready").onclick = () => go(cur.l ? "L" : 2);
+function typeLetter(){
+  const L=$("#let"), tx=$("#ltx"), txt=cur.l; L.classList.remove("typed"); tx.textContent=""; $("#rL").classList.add("hide");
+  if (reduce) { tx.textContent=txt; L.classList.add("typed"); $("#rL").classList.remove("hide"); return; }
+  let i=0; const step=()=>{ i++; tx.textContent=txt.slice(0,i); L.scrollTop=L.scrollHeight;
+    if (i<txt.length) later(step, /[.,!?…\n]/.test(txt[i-1]) ? 260 : 38);
+    else { L.classList.add("typed"); later(()=>$("#rL").classList.remove("hide"),900); } };
+  later(step, 600);
+  L.onclick = () => { if (!L.classList.contains("typed")) { timers.forEach(clearTimeout); timers=[]; tx.textContent=txt; L.classList.add("typed"); $("#rL").classList.remove("hide"); } };
+}
+/* ---------- music box (original melody, Web Audio) ---------- */
+let AC=null, master=null, musicOn=false, musT=null;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.22;
+  const dl=AC.createDelay(); dl.delayTime.value=.32; const fb=AC.createGain(); fb.gain.value=.32; master.connect(AC.destination); master.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(AC.destination);
+  }catch(e){ AC=null; } } if (AC && AC.state==="suspended") AC.resume(); return AC; }
+function note(f,t,dur=1.6,vol=.5,type="triangle"){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05);
+  const o2=AC.createOscillator(), g2=AC.createGain(); o2.type="sine"; o2.frequency.value=f*2; g2.gain.setValueAtTime(vol*.25,t); g2.gain.exponentialRampToValueAtTime(.001,t+dur*.6); o2.connect(g2); g2.connect(master); o2.start(t); o2.stop(t+dur); }
+const hz = m => 440*2**((m-69)/12);
+// gentle I–vi–IV–V arpeggios in F major
+const BARS = [[65,69,72,77,76,72],[62,65,69,74,72,69],[58,62,65,70,69,65],[60,64,67,72,74,76]];
+const MEL = [81,79,77,76, 77,76,74,72, 74,72,70,69, 72,74,76,77];
+let bar=0;
+function schedule(){ if(!musicOn||!AC) return; const t0=AC.currentTime+.05, b=BARS[bar%4], beat=.42;
+  b.forEach((m,i)=>note(hz(m-12),t0+i*beat,1.8,.28));
+  for(let k=0;k<4;k++) note(hz(MEL[(bar%4)*4+k]), t0+k*beat*1.5, 2.2, .34);
+  bar++; musT=setTimeout(schedule, b.length*beat*1000); }
+function startMusic(){ if (musicOn || !ac()) return; musicOn=true; bar=0; schedule(); $("#mus").classList.remove("hide"); $("#mus").textContent="🎵 Music on"; }
+function stopMusic(){ musicOn=false; clearTimeout(musT); if($("#mus")) $("#mus").textContent="🔇 Music off"; }
+$("#mus").onclick = () => musicOn ? stopMusic() : startMusic();
+function thump(){ if(!AC||!musicOn) return; const t=AC.currentTime; [0,.22].forEach((d,i)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.frequency.setValueAtTime(70,t+d); o.frequency.exponentialRampToValueAtTime(40,t+d+.15); g.gain.setValueAtTime(i?.5:.8,t+d); g.gain.exponentialRampToValueAtTime(.001,t+d+.2); o.connect(g); g.connect(AC.destination); o.start(t+d); o.stop(t+d+.25); }); }
+function chime(){ if(!AC||!musicOn) return; const t=AC.currentTime; [77,81,84,89,93].forEach((m,i)=>note(hz(m),t+i*.09,2.5,.4)); }
+function buildReasons(){
+  const rs = $("#rs"); rs.innerHTML = ""; $("#r2").classList.add("hide");
+  cur.r.forEach((txt,i)=>{
+    const b = document.createElement("button"); b.className="r tap"; b.textContent=`🎁 Tap to reveal #${i+1}`; b.disabled = i>0;
+    b.onclick = () => {
+      if (b.classList.contains("open")) return;
+      b.className="r open"; b.textContent = txt;
+      const nx = rs.children[i+1]; if (nx) nx.disabled = false; else later(()=>$("#r2").classList.remove("hide"),500);
+    };
+    rs.appendChild(b);
+  });
+  if (!cur.r.length) $("#r2").classList.remove("hide");
+}
+function heartbeat(){
+  $("#r3").classList.add("hide"); $("#otc").classList.remove("on");
+  let v=0; $("#pct").textContent="0%"; $("#mf").style.width="0";
+  const tick = () => {
+    v += v<36 ? 1 : v<70 ? 2 : 3; if (v>100) v=100;
+    $("#pct").textContent = v+"%"; $("#mf").style.width = v+"%";
+    if (v<100) later(tick, v<36?45:v<60?120:40);
+    else { boom(160,true); thump(); later(thump,1200); later(thump,2400); $("#pct").style.animation="beat 1.2s infinite"; $("#otc").classList.add("on"); later(()=>$("#r3").classList.remove("hide"),700); }
+  };
+  later(tick, 500);
+}
+function resetQ(){
+  const y=$("#yes"), n=$("#no"); noTries=0;
+  y.style.cssText=""; n.style.cssText=""; n.classList.remove("hide"); $("#tease").textContent="";
+}
+function dodge(e){
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  const qa=$("#qa").getBoundingClientRect(), n=$("#no"), y=$("#yes");
+  noTries++;
+  $("#tease").textContent = TEASE[Math.min(noTries-1, TEASE.length-1)];
+  y.style.transform = `scale(${Math.min(1+noTries*.12,1.8)})`;
+  if (noTries >= TEASE.length) { n.style.opacity="0"; later(()=>n.classList.add("hide"),300); y.style.left="calc(50% - 70px)"; return; }
+  const nw=n.offsetWidth, nh=n.offsetHeight;
+  let x, t, tries=0;
+  do { x = Math.random()*(qa.width-nw); t = Math.random()*(qa.height-nh-24); tries++; }
+  while (tries<20 && Math.abs(x-(y.offsetLeft))<nw+40 && Math.abs(t-y.offsetTop)<nh+10);
+  n.style.left = x+"px"; n.style.top = t+"px";
+  n.style.transform = `scale(${Math.max(1-noTries*.1,.55)})`;
+}
+const no = $("#no");
+no.addEventListener("pointerenter", e => { if (e.pointerType==="mouse") dodge(e); });
+no.addEventListener("pointerdown", dodge);
+no.addEventListener("click", dodge);
+$("#yes").onclick = () => { go(5); heartBurst(); chime(); later(()=>boom(200,true),900); later(()=>rain(120),600); later(()=>boom(140,true),1400); try { navigator.vibrate && navigator.vibrate([60,40,60]); } catch(e){} };
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+function toMaker(prefill){
+  cancelAnimationFrame(raf); timers.forEach(clearTimeout); stopMusic();
+  $("#show").classList.add("hide"); $("#maker").classList.remove("hide");
+  if (prefill) { d = {f:cur.t, t:cur.f, l:"", q:"Will you be mine forever?", r:["","",""], s:cur.s}; save(); step=2; }
+  if (!preview && location.hash) history.replaceState(null,"",location.pathname+location.search);
+  if (!preview || prefill) { $("#final").classList.add("hide"); $("#steps").classList.remove("hide"); if (!prefill) step=0; }
+  renderStep(); scrollTo(0,0);
+}
+$("#exit").onclick = () => toMaker(false);
+$("#mk").onclick = () => { d = {f:cur.t||"",t:"",l:"",q:"Will you be mine forever?",r:["","",""],s:0}; save(); step = cur.t?1:0; preview=false; toMaker(false); step = d.f?1:0; renderStep(); };
+$("#back1").onclick = () => toMaker(true);
+
+/* ---------- route ---------- */
+async function route(){
+  const h = location.hash.slice(1);
+  if (h.startsWith("yes-")) {
+    try { const o = await dec(h); if (o && o.t) return play(o, false); } catch(e) {}
+  }
+  $("#show").classList.add("hide"); $("#maker").classList.remove("hide");
+  renderStep();
+}
+addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
